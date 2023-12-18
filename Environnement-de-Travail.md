@@ -16,6 +16,13 @@ Utiliser la commande ```man``` pour obtenir le manuel d'utilisation de
     ```
     - Que faut-il faire pour pallier ce problème ?
 
+### Commande top
+
+Utilisez la commande `top` afin que celle-ci montre :
+
+1. Les programmes lancé par vous.
+2. Les performances de votre machine.
+
 ## Exercices :
 
 ### Débugage avec gdb
@@ -71,9 +78,9 @@ Nous allons maintenant apprendre à naviguer dans un programme lors de son exéc
 Pour cela reprenez le programme précédent et relancez le avec `gdb`.
 
 3. Nous allons commencer par la navigation:
-    - Mettez un breakpoint à l'instruction précédant l'appel de la fonction `init`.
+    - Mettez un breakpoint à l'instruction précédant l'appel de la fonction `init` (`breakpoint` ou `b`).
     - Mettez un breakpoint à l'entrée de la fonction `print`.
-    - Lancez le programme.
+    - Lancez le programme (`run`).
     - Avancez d'une instruction pour arriver sur l'appel à la fonction `init`.
     - Entrez dans la fonction (`step` ou `s`).
     - Avancez de quelques instructions (`next` ou `n`).
@@ -87,6 +94,7 @@ Une chose importante à remarquer est que les commandes `step` et `next` ont un 
     - Avancez de quelques instructions afin d'être dans la boucle `for`.
     - Affichez le contenue de la variable `i` (`print` ou `p`).
     - Changez le contenue de cette variable à 9 (`set variable i = 9`).
+    - Continuer l'exécution du programme. Que se passe-t-il ?
 
 
 ### Makefile
@@ -153,4 +161,55 @@ Maintenant que l'on a créé les fichiers objets, il va nous falloir les regroup
 Pour cela on veut créer une règle qui, quand la commande `make` sans argument est lancée compile notre projet.
 Pour identifier ce cas précis, on définit une règle spéciale appelée `all`.
 
-3. Écrire la règle `all` afin qu'elle compile l'ensemble des fichiers objets et crée l'exécutable.
+3. Écrire la règle `all` afin qu'elle compile l'ensemble des fichiers objets et crée l'exécutable. **Note:** on oubliera pas de mettre les dépendances vers les fichiers objets.
+
+## Pour aller plus loin
+
+### Détection de fuite mémoir avec valgrind
+
+Dans ce petit exercice, on se propose d'utiliser un outil de détection de fuite mémoire afin de s'assurer que toute la mémoire que l'on alloue est bien désallouer.
+Le second objectif de cet exercice sera d'utiliser ce même outil afin de détecter de potentiel accès (lecture/écriture) dans des zones non allouées dans la mémoire.
+Cet outil se nomme **valgrind**.
+Nous allons l'utiliser pour détecter les fuites mémoires dans un programme ainsi que les accès interdits dans la mémoire.
+Le programme que l'on va étuider est le suivant :
+
+```C
+#include <stdlib.h>
+
+void f(void) {
+    int* x = malloc(10 * sizeof(int));
+    x[10] = 0;
+}                    
+
+int main(void) {
+    f();
+    return 0;
+}
+```
+
+On va essayer de comprendre ce que valgrind peut nous dire d'un tel programme.
+Pour commencer on va compiler notre programme comme on compilerait un prgramme classique :
+```bash
+gcc program.c -o program
+```
+L'idée est ensuite d'utiliser valgrind pour obtenir les informations suivantes:
+
+- Les fuites de mémoires (mémoire non désallouées) et leurs origines: pour cela on cherchera dans le manuel de **valgrind** l'option indiquant les appels à malloc non désallouées.
+Que dit valgrind concernant ces fuites ?
+- Les accès interdits. Il n'y a rien à faire de particulier pour ces cas, valgrind les donnes lui même.
+Comment sont-ils indiqués par valgrind ?
+
+Maintenant que l'on a pu observé comment valgrind nous indique les erreurs présentent dans notre programme, nous allons voir comment l'on peut combiner l'utilisation de ``gdb`` avec `valgrind` pour traquer les erreurs dans notre programme.
+
+### Valgrind x Gdb
+
+L'objectif ici est d'utiliser gdb en parallèle de valgrind pour s'arrêter dès que valgrind détecte une erreur à l'exécution.
+Pour cela on va lancer notre programme avec valgrind avec l'option suivante :
+```bash
+valgrind --vgdb=yes --vgdb-error=0 ./program
+```
+Valgrind va alors ce lancer, mais notre programme sera mis en pause avant même de rentré dans la fonction main.
+Dans les quelques lignes que nous montre valgrind, on trouve une série d'instructions expliquant comment utiliser gdb avec valgrind pour que notre programme se lance.
+- Cherchez dans la sortie de valgrind les commandes à rentré dans gdb pour pouvoir lancer notre programme. Lancez les.
+
+En utilisant valgrind et gdb, corrigez le programme précédent pour qu'il n'y ait plus d'erreurs.
