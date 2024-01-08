@@ -20,14 +20,14 @@ Utiliser la commande ```man``` pour obtenir le manuel d'utilisation de
 
 Utilisez la commande `top` afin que celle-ci montre :
 
-1. Les programmes lancé par vous.
+1. Les programmes lancés par vous.
 2. Les performances de votre machine.
 
 ## Exercices :
 
-### Débugage avec gdb
+### Débogage avec gdb
 
-L'objectif de cet exercice est d'utiliser un programme de débogage afin de trouver l'origine d'un disfonctionnement.
+L'objectif de cet exercice est d'utiliser un programme de débogage afin de trouver l'origine d'un dysfonctionnement.
 Avec un tel programme, il est possible de :
 - Marquer des points d'arrêts dans un programme. Ces points sont aussi appelés **breakpoints** dans la littérature.
 - Afficher l'état d'une variable (sa valeur).
@@ -64,7 +64,7 @@ int main(int argc, char const** agrv) {
     return 0;
 }
 ```
-Pour compiler un programme C afin de pouvoir le débuguer, il faut indiquer à `gcc` quelques options supplémentaires.
+Pour compiler un programme C afin de pouvoir le déboguer, il faut indiquer à `gcc` quelques options supplémentaires.
 En effet, `gcc` ne fait pas que traduire votre code, il se permet également de l'optimiser s'il pense que certaines séquences d'instructions sont inutiles ou s'il pense pouvoir optimiser votre code.
 Il faut donc demander à `gcc` de ne pas faire cela.
 
@@ -74,7 +74,7 @@ Dans ce qui suit, nous allons utiliser `gdb` afin de chercher des potentielles e
 
 2.  Exécutez le programme sans le modifier. D'où vient l'erreur ?
 
-Nous allons maintenant apprendre à naviguer dans un programme lors de son exécution ainsi qu'à lire le contenue de variables.
+Nous allons maintenant apprendre à naviguer dans un programme lors de son exécution ainsi qu'à lire le contenu de variables.
 Pour cela reprenez le programme précédent et relancez le avec `gdb`.
 
 3. Nous allons commencer par la navigation:
