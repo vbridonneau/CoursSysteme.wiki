@@ -29,7 +29,7 @@ Utilisez la commande `top` afin que celle-ci montre :
 
 L'objectif de cet exercice est d'utiliser un programme de débogage afin de trouver l'origine d'un disfonctionnement.
 Avec un tel programme, il est possible de :
-- Marquer des points d'arêts dans un programme. Ces points sont aussi appelé **breakpoints** dans la litérature.
+- Marquer des points d'arrêts dans un programme. Ces points sont aussi appelés **breakpoints** dans la littérature.
 - Afficher l'état d'une variable (sa valeur).
 - Connaître l'état de la pile. Ceci est utile lorsque l'on veut savoir où l'on est dans un programme. On peut également connaître l'ensemble des fonctions appelées à un instant t.
 - Avancer instruction par instruction dans un programme.
@@ -68,7 +68,7 @@ Pour compiler un programme C afin de pouvoir le débuguer, il faut indiquer à `
 En effet, `gcc` ne fait pas que traduire votre code, il se permet également de l'optimiser s'il pense que certaines séquences d'instructions sont inutiles ou s'il pense pouvoir optimiser votre code.
 Il faut donc demander à `gcc` de ne pas faire cela.
 
-1. Cherchez dans le manuel quelles options fournir à `gcc` pour que le programme soit débugable.
+1. Cherchez dans le manuel quelles options fournir à `gcc` pour que le programme soit débogable.
 
 Dans ce qui suit, nous allons utiliser `gdb` afin de chercher des potentielles erreurs dans le code et naviguer dans celui-ci.
 
@@ -87,9 +87,9 @@ Pour cela reprenez le programme précédent et relancez le avec `gdb`.
     - Observez votre position dans le code (`where`)
     - Continuez l'exécution du programme (`continue` ou `c`).
 
-Une chose importante à remarquer est que les commandes `step` et `next` ont un comportement proche. Leur seul différence réside dans le fait qu'avec `step` on peut rentrer à l'intérieir des 
+Une chose importante à remarquer est que les commandes `step` et `next` ont un comportement proche. Leur seul différence réside dans le fait qu'avec `step` on peut rentrer à l'intérieur des fonctions.
 
-4. Nous allons maintenant apprendre à regarder le contenu de variables et à les modifiées. Relancez `gdb` comme précédemment pui:
+4. Nous allons maintenant apprendre à regarder le contenu de variables et à les modifiées. Relancez `gdb` comme précédemment puis:
     - Mettez un `breakpoint` au début de la fonction `init`.
     - Avancez de quelques instructions afin d'être dans la boucle `for`.
     - Affichez le contenue de la variable `i` (`print` ou `p`).
@@ -104,18 +104,18 @@ Pour cela nous allons créer un fichier appelé **Makefile** qui contiendra tout
 L'objectif avec un tel fichier est de pouvoir réaliser la compilation, l'exécution ainsi que le débogage avec des commandes courtes et faciles à manipuler.
 
 
-La compilation d'un projet se faira en lançant la commande :
+La compilation d'un projet se fera en lançant la commande :
 ```sh
 make
 ```
 
 
-L'exécution du projet se faira en lançant la commande :
+L'exécution du projet se fera en lançant la commande :
 ```sh
 make run
 ```
 
-Le débugage du projet se faira en lançant la commande :
+Le débogage du projet se fera en lançant la commande :
 ```sh
 make debug
 ```
@@ -135,9 +135,9 @@ LIBS= # Les librairies (s'il y en a).
 ```
 
 1. Reprendre le code ci-dessus et le compléter pour qu'il contienne toutes les informations relatives au projet
-    - **Note** : pour récuperer en une fois tous les fichiers sources possibles il est possible d'utiliser la commande `wildcard`. De la même manière pour convertir tous les fichiers d'extensions **.c** en **.o** on pourra utiliser la commande `patsubst` (ou sa cousine `subst`).
+    - **Note** : pour récupérer en une fois tous les fichiers sources possibles il est possible d'utiliser la commande `wildcard`. De la même manière pour convertir tous les fichiers d'extensions **.c** en **.o** on pourra utiliser la commande `patsubst` (ou sa cousine `subst`).
 
-Une fois que ces informations sont remplies, on peut reprendre notre **Makefile** pour écrire les différentes règles associées aux commandes que l'on souhaite voir implémenter. Dans notre cas il s'agit de la compilation, l'exécution et le débugage.
+Une fois que ces informations sont remplies, on peut reprendre notre **Makefile** pour écrire les différentes règles associées aux commandes que l'on souhaite voir implémentées. Dans notre cas il s'agit de la compilation, l'exécution et le débogage.
 
 Dans un Makefile, une règle définit comment créer un ou plusieurs fichiers cibles à partir de fichiers sources. Une règle de base a la forme suivante :
 ```Makefile
@@ -165,13 +165,13 @@ Pour identifier ce cas précis, on définit une règle spéciale appelée `all`.
 
 ## Pour aller plus loin
 
-### Détection de fuite mémoir avec valgrind
+### Détection de fuite mémoire avec valgrind
 
 Dans ce petit exercice, on se propose d'utiliser un outil de détection de fuite mémoire afin de s'assurer que toute la mémoire que l'on alloue est bien désallouer.
 Le second objectif de cet exercice sera d'utiliser ce même outil afin de détecter de potentiel accès (lecture/écriture) dans des zones non allouées dans la mémoire.
 Cet outil se nomme **valgrind**.
 Nous allons l'utiliser pour détecter les fuites mémoires dans un programme ainsi que les accès interdits dans la mémoire.
-Le programme que l'on va étuider est le suivant :
+Le programme que l'on va étudier est le suivant :
 
 ```C
 #include <stdlib.h>
@@ -188,13 +188,13 @@ int main(void) {
 ```
 
 On va essayer de comprendre ce que valgrind peut nous dire d'un tel programme.
-Pour commencer on va compiler notre programme comme on compilerait un prgramme classique :
+Pour commencer on va compiler notre programme comme on compilerait un programme classique :
 ```bash
 gcc program.c -o program
 ```
 L'idée est ensuite d'utiliser valgrind pour obtenir les informations suivantes:
 
-- Les fuites de mémoires (mémoire non désallouées) et leurs origines: pour cela on cherchera dans le manuel de **valgrind** l'option indiquant les appels à malloc non désallouées.
+- Les fuites de mémoires (mémoire non désallouées) et leurs origines: pour cela on cherchera dans le manuel de **valgrind** l'option indiquant les appels à `malloc` non désallouées.
 Que dit valgrind concernant ces fuites ?
 - Les accès interdits. Il n'y a rien à faire de particulier pour ces cas, valgrind les donnes lui même.
 Comment sont-ils indiqués par valgrind ?
