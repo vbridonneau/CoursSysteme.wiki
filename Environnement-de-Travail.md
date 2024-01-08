@@ -92,8 +92,8 @@ Une chose importante à remarquer est que les commandes `step` et `next` ont un 
 4. Nous allons maintenant apprendre à regarder le contenu de variables et à les modifiées. Relancez `gdb` comme précédemment puis:
     - Mettez un `breakpoint` au début de la fonction `init`.
     - Avancez de quelques instructions afin d'être dans la boucle `for`.
-    - Affichez le contenue de la variable `i` (`print` ou `p`).
-    - Changez le contenue de cette variable à 9 (`set variable i = 9`).
+    - Affichez le contenu de la variable `i` (`print` ou `p`).
+    - Changez le contenu de cette variable à 9 (`set variable i = 9`).
     - Continuer l'exécution du programme. Que se passe-t-il ?
 
 
@@ -146,7 +146,7 @@ cible: dependances
 ```
 Si l'on souhaite créer le fichier *cible* à partir d'un terminal, il suffit de lancer `make cible` et la cible sera exécuter.
 
-Dans notre projet, toutes les sources sont des fichiers .c contenues dans le répertorie **src**. Les sources associées seront les mêmes fichiers mais avec l'extension **.o**. Il existe une façon simple de faire correspondre un nom du fichier **.c** avec un fichier **.o** avec l'aide du caractère **%**.
+Dans notre projet, toutes les sources sont des fichiers .c contenus dans le répertorie **src**. Les sources associées seront les mêmes fichiers mais avec l'extension **.o**. Il existe une façon simple de faire correspondre un nom du fichier **.c** avec un fichier **.o** avec l'aide du caractère **%**.
 C'est ce caractère qui permet d'être générique et de ne pas avoir à faire une règle par nom de fichier objet.
 Par exemple, le code suivant utilise ces concepts pour convertir des fichiers sources C en objet :
 
@@ -167,7 +167,7 @@ Pour identifier ce cas précis, on définit une règle spéciale appelée `all`.
 
 ### Détection de fuite mémoire avec valgrind
 
-Dans ce petit exercice, on se propose d'utiliser un outil de détection de fuite mémoire afin de s'assurer que toute la mémoire que l'on alloue est bien désallouer.
+Dans ce petit exercice, on se propose d'utiliser un outil de détection de fuite mémoire afin de s'assurer que toute la mémoire que l'on alloue est bien désallouée.
 Le second objectif de cet exercice sera d'utiliser ce même outil afin de détecter de potentiel accès (lecture/écriture) dans des zones non allouées dans la mémoire.
 Cet outil se nomme **valgrind**.
 Nous allons l'utiliser pour détecter les fuites mémoires dans un programme ainsi que les accès interdits dans la mémoire.
