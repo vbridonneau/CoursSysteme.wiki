@@ -57,7 +57,7 @@ Il existe d'autres flags intéressants que l'on peut combiner avec l'opérateur 
 | ``O_CREAT`` | Crée le fichier s'il n'existe pas |
 | ``O_PATH`` | N'ouvre pas le fichier (utile si l'on souhaite avoir des informations sur un fichier sans le modifier) |
 
-Plusieurs choses sont à notés:
+Plusieurs choses sont à notées:
 - Au moins un parmis `O_RDONLY`, `O_WRONLY` et `O_RDWR` doit être renseigné.
 - `O_CREAT` est nécessaire pour que le fichier soit créé.
 - Utiliser le *flag* `O_PATH` ne permettra pas de modifier le fichier.
