@@ -69,4 +69,5 @@ Les appels systèmes relatifs à la géstion des processus peut être résumé d
 | `waitpid` | Attente d'un processus en particulier
 | `getpid` | Récupération de l'identifiant d'un processus |
 | `getppid` | Récupération de l'identifiant du parent d'un processus |
+
 Ils seront abordés lorsque nous aborderons la question de la gestion des processus.
