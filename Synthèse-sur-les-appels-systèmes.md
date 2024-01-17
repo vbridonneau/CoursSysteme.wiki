@@ -1,5 +1,8 @@
 # Les appels systèmes
 
+Les appels systèmes fournissent une interface entre une application et le système d'exploitation.
+Cette page se concentre principalement sur l'utilisation des appels systèmes en C et donne quelques exemples de tels appels.
+
 ## Interface C
 
 Pour effectuer un appel système en C, il est possible d'utiliser la
