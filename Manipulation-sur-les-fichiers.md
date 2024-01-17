@@ -44,7 +44,7 @@ int main() {
 }
 ```
 Lorsque l'on crée un fichier avec le code ci-dessus, il est possible que le fichier existe déjà.
-Dans ce cas, le *flag* `O_APPEND` signifie que le contenue du fichier est conservé.
+Dans ce cas, le *flag* `O_APPEND` signifie que chaque ajout dans le fichier se fera à la fin de ce dernier.
 De plus le curseur pointant sur l'endroit où l'on dans le fichier est positionné à la fin de ce dernier à chaque fois qu'une écriture y est faite.
 Il existe d'autres flags intéressants que l'on peut combiner avec l'opérateur `|` pour obtenir différents comportements :
 | Flag | Description |
@@ -55,10 +55,10 @@ Il existe d'autres flags intéressants que l'on peut combiner avec l'opérateur 
 | ``O_APPEND`` | Ajoute à la fin du fichier (à chaque ``write``) |
 | ``O_TRUNC`` | Réinitialise le contenue du fichier |
 | ``O_CREAT`` | Crée le fichier s'il n'existe pas |
-| ``O_PATH`` | N'ouvre pas le fichier (utile si l'on souhaite avoir des informations sur un fichier sans le modifier) |
+| ``O_PATH`` | N'ouvre pas le fichier (utile si l'on souhaite avoir des informations dessus sans le modifier) |
 
 Plusieurs choses sont à notées:
-- Au moins un parmis `O_RDONLY`, `O_WRONLY` et `O_RDWR` doit être renseigné.
+- Soit `O_RDONLY`, `O_WRONLY` ou `O_RDWR` doit être renseigné.
 - `O_CREAT` est nécessaire pour que le fichier soit créé.
 - Utiliser le *flag* `O_PATH` ne permettra pas de modifier le fichier.
 Ce flag permet la récupération d'information sur un fichier par exemple.
@@ -93,8 +93,8 @@ int main() {
 ### Statistique d'un fichier
 
 De la même manière qu'il est possible d'écrire et de lire dans un fichier, il est également possible d'obtenir des informations relatives à ce dernier (sa taille, la date de sa dernière modification, ...).
-Pour se faire on dispose d'un appel système, `fstat`, et d'une structure de donnée `struct stat` dont le but est, à partir d'un descripteur de fichier, de pouvoir récupérer ces informations.
-Si l'on dispose du nom du fichier, il est également possible d'utuliser l'appel système `stat` au lieu de `fstat`.
+Pour ce faire on dispose d'un appel système, `fstat`, et d'une structure de donnée `struct stat` dont le but est, à partir d'un descripteur de fichier, de pouvoir récupérer ses informations.
+Si l'on dispose du nom du fichier, il est également possible d'utiliser l'appel système `stat` au lieu de `fstat`.
 Leur définition est la suivante :
 ```C
  #include <sys/types.h>
@@ -145,7 +145,7 @@ int mkdir(const char *pathname, mode_t mode);
 ```
 
 Pour la création d'un répertoire, il faut renseigner les permissions que l'on souhaite attribuer au répertoire à créer.
-Par exemple, si l'on veut créer un répertoire avec les droits d'accès en lecture, écriture et exécution à tout le monde, on donnera en argument la valeur `0777`.
+Par exemple, si l'on veut créer un répertoire avec les droits d'accès en lecture, écriture et exécution à tout le monde, on donnera en argument la valeur `0777` (il y a une petite spécificité, mais on ne rentrera pas dans le détail ici).
 Un exemple d'utilisation :
 
 ```C
@@ -209,7 +209,7 @@ Si l'on reprend les droits d'accès (lecture, écriture et exécution), chacun d
 | écriture | 2 |
 | exécution | 1 |
 
-Lorsque l'on veut donner plusieurs droits simultanéments, il suffit d'additionner le code pour obtenir les nouveaux droits.
+Lorsque l'on veut donner plusieurs droits simultanément, il suffit d'additionner le code pour obtenir les nouveaux droits.
 Par exemple, un droit en lecture et en écriture correspond à la valeur 6 (4 + 2).
 Lorsque l'on veut préciser les droits d'accès de l'utilisateur, du groupe et des autres, on peut condenser ces informations en un seul nombre.
 C'est d'ailleurs ce qui est fait lorsque l'on donne les droits d'accès lors de l'appel à `mkdir` ou lorsque l'on change ces droits avec ``chmod`` par exemple.
@@ -230,7 +230,7 @@ chmod a-w fichier # Enlève aux autres utilisateurs le droit de pouvoir écrire 
 
 ### Le cas des répertoires
 
-Lorsque le fichier que l'on manipule est un répertoire le droit en exécution correspond au droit de pouvoir parcourir le répertoire. 
+Lorsque le fichier que l'on manipule est un répertoire, le droit en exécution correspond au droit de pouvoir parcourir le répertoire. 
 
 # Pour aller plus loin
 
@@ -238,16 +238,16 @@ Lorsque le fichier que l'on manipule est un répertoire le droit en exécution c
 
 Ce répertoire contient en majorité des fichiers et des programmes scpéciaux.
 Ils offrent des fonctionnalités bien précise et chacun d'eux possède une documentation dans la section 4 du manuel.
-Voici un tableau résumant le fonctionnement de certain d'entre eux.
+Voici un tableau résumant le fonctionnement de certains d'entre eux.
 
 | Fichier | Description |
 | --- | :---: |
 | `null` | Ignore les données écrites |
 | `full` | Simule un disque plein |
-| `random` | Génération de bytes aléatoire |
+| `random` | Génération de bytes aléatoires |
 | `urandom` | Amélioration de ``random`` | 
 
-### Le fihcier `null`
+### Le fichier `null`
 
 Utile lorsque l'on n'a pas besoin du résultat de la sortie d'un programme.
 Les données écrites ici sont ignorées.
@@ -276,9 +276,9 @@ Lorsque le système est jeune, il est préférable d'utiliser l'appel système `
 ## Le répertoire /tmp
 
 Ce répertoire contient des fichiers temporaires.
-Lorque le système s'éteint ou est redémarré, les fichiers contenus dans ce répertoire sont supprimés.
+Lorsque le système s'éteint ou est redémarré, les fichiers contenus dans ce répertoire sont supprimés.
 
 ## Le répertoire /mnt
 
-C'est là ou sont montés les clefs usb et/ou les disques durs/partitions windows.
-Ainsi, si votre ordinateur est en dual boot avec Windows ou que vous utilisez la WSL, les partitions que Windows utilisent (souvent notées `C` ou `D`) sont montés dans ce répertoire.
+C'est là ou sont montées les clefs usb et/ou les disques durs/partitions windows.
+Ainsi, si votre ordinateur est en dual boot avec Windows ou que vous utilisez la WSL, les partitions que Windows utilisent (souvent notées `C` ou `D`) sont montées dans ce répertoire.
