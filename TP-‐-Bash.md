@@ -103,7 +103,7 @@ dep,nom,cp,nb_hab_2010,nb_hab_1999,nb_hab_2012,dens,surf,long,lat,alt_min,alt_ma
 Notre objectif va être de créer un script capable d'extraire le nom des villes et de compter combien il en existe respectant certaines conditions.
 Notre script devra prendre exactement deux paramètres, le fichier contenant les villes ainsi que le motif à rechercher, et afficher dans le terminal le nombre de ville respectant ce motif.
 
-1. Créez un script bash `recherche.sh`. Dans ce script, vous commencerez par récupérer les deux paramètres en vous assurant au préalable que l'utilisateur à bien passer exactement deux paramètres.
+1. Créez un script bash `recherche.sh`. Dans ce script, vous commencerez par récupérer les deux paramètres en vous assurant au préalable que l'utilisateur a bien passé exactement deux paramètres.
    Vous stockerez le premier paramètre dans une variable `fichier` et le second dans une variable `motif`.
 
 Nous allons maintenant extraire le nom des villes et les placer dans un fichier `tmpVilles.csv`.
@@ -113,7 +113,7 @@ Nous allons maintenant extraire le nom des villes et les placer dans un fichier 
    Votre commande devra utiliser les commandes `cat` et `cut` ainsi qu'au moins une pipeline `|`.
    Redirigez la sortie de votre commande dans le fichier `tmpVilles.csv` en utilisant le caractère `>`.
 
-Maintenant que l'on a récupéré le noms des villes dans un fichier, il ne nous reste plus qu'à rechercher le motif dans le nouveau fichier.
+Maintenant que l'on a récupéré le nom des villes dans un fichier, il ne nous reste plus qu'à rechercher le motif dans le nouveau fichier.
 
 3. En utilisant les commandes `grep` et `wc`, écrivez une commande qui compte le nombre de fois que le motif passé en paramètre est trouvé dans le nom des villes.
    Stockez le résultat de cette commande dans une variable villeMotif et affichez ensuite la valeur de cette variable dans le terminal avec la commande `echo`.
@@ -124,6 +124,6 @@ Testez votre script pour chercher :
 
 1. Le nombre de villes commençant par la lettre `S`
 2. Le nombre de villes finissant par la lettre `e`
-3. Le nombre de ville commençant par une lettre entre `A` et `E` et/ou finissant par la lettre `s`.
+3. Le nombre de villes commençant par une lettre entre `A` et `E` et/ou finissant par la lettre `s`.
 
 - Bonus : réécrivez votre script en une commande bash. Vous n'avez pas besoin de stocker les villes dans un fichier temporaire.
