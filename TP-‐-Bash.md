@@ -60,7 +60,7 @@ Il est également possible de tuer des processus par leur nom avec la commande `
 
 ### ls des fichiers uniquement
 
-Notre objectif est ici d'écrire un script bash afin que celui-ci nous parcourt avec une boucle `for` tous les fichiers d'un répertoire et n'affiche dans le terminal que les fichiers (pas les répertoires).
+Notre objectif est ici d'écrire un script bash afin que celui-ci parcourt avec une boucle `for` tous les fichiers d'un répertoire et n'affiche dans le terminal que les fichiers (pas les répertoires).
 Pour cela, nous allons procéder en deux temps.
 
 Premièrement, nous allons nous concentrer sur la boucle `for`.
