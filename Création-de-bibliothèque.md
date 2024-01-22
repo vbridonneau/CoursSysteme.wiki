@@ -106,7 +106,7 @@ Pour compiler des fichiers afin d'en faire une bibliothèque dynamique, il va fa
 Il ne reste plus qu'à créer la bibliothèque.
 Pour cela, on utilisera `gcc` avec l'option ``-shared`` :
 ```bash
-gcc -shared libbiblio.so [fichiers objets]
+gcc -shared -o libbiblio.so [fichiers objets]
 ```
 
 3. Utilisez `gcc` pour créer la bibliothèque ``libcrible.so``.
