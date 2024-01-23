@@ -81,7 +81,14 @@ Il ne nous reste plus qu'à tester.
 
 ### Recherches de fichier avec `find`
 
-Notre objectif est de créer un script bash permettant de supprimer tous les fichiers objets produit par `gcc` à partir d'un `.c` (avec l'extension `.o`) depuis un répertoire avec la commande `find`.
+Notre objectif est de créer un script bash permettant de calculer la taille de tous les fichiers objets produit par `gcc` à partir d'un `.c` (avec l'extension ``.o``) depuis un répertoire avec la commande ``find``.
+Pour cela nous allons utiliser la commande find afin de trouver tous les fichiers ayant l'extension ".o" et d'y appliquer la commande `du`.
+
+1. La syntaxe de cette commande est la suivant :
+```sh
+find REP \( -name MOTIF \) -exec COMMAND {} +
+```
+Completez afin que la commande affiche la taille de chaque fichier de façon à ce que ce soit lisible par un humain.
 
 ### Extraction de donnée
 
