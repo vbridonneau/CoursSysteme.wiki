@@ -60,6 +60,37 @@ Si l'on souhait extraire de ce fichier uniquement le nom des personnes ainsi que
 cat fichier | cut -d',' -f1,3
 ```
 
+## Redirections des flux d'entrée et de sortie
+
+Comme tout programme C, un processus en cours d'exécution a une entrée standard ainsi qu'une sortie et erreur standard.
+Lorsque l'on souhaite mettre la sortie d'un programme lancé depuis le terminal, ou depuis un script shell, il suffit d'utiliser le symbol `>` :
+
+```sh
+commande > fichierSortie.txt
+```
+
+De la même façon que l'on peut renvoyer la sortie d'un programme dans un fichier, il est possible de renvoyer l'erreur standard ansi que l'entrée standard.
+Pour rediriger l'erreur standard dans un fichier, on utilisera la syntaxe `2>`.
+Pour rediriger l'entrée standard vers l'entrée d'un programme, on utilisera le caractère `<`.
+Voici un exemple :
+
+```sh
+cat fichier | cut -d',' -f1,3 > donnee.csv 2> log.txt
+```
+
+## Mettre des processus en arrière plan
+
+Lorsque l'on souhaite exécuter des programmes que l'on sait mettre du temps à s'exécuter, il est possible de vouloir lancer le programme et de reprendre la main juste après.
+Pour cela, il suffit de rajouter le caractère `&` à la fin de la commande :
+```sh
+simulationTresLongue &
+```
+Un exemple reprenant les deux points précédents et ouvrant firefox depuis le terminal est le suivant :
+
+```sh
+firefox 2> /dev/null &
+```
+
 ## Variables
 
 Les variables en bash servent à stocker des valeurs, soit des résultats de commandes ou des nombres.
@@ -107,7 +138,7 @@ Parmis elles on trouve :
 | Nom  |                          Description                          |
 | ---- | :-----------------------------------------------------------: |
 | USER |                     nom de l'utilisateur                      |
-| PATH | ensemble des chemins de réperotires contenant des exécutables |
+| PATH | ensemble de chemins de réperotires contenant des exécutables |
 | LANG |               langue utilisée pour afficher des               |
 | PWD  |             chemin absolu du répertoire courrant              |
 | HOME |                  chemin absolu vers le home                   |
@@ -124,18 +155,40 @@ Il est également possible de faire l'opération inverse :
 export -n MA_VARIABLE
 ```
 
+Si l'on souhaite accéder aux variables d'environnements, on peut y parvenir en utilisant la commande `env`.
+Elle affiche le nom des variables et leur valeur séparé par le symbol `=`:
+
+```sh
+(Prompt bash)$ > env
+(Sortie sur le terminal):
+SHELL=/bin/bash
+WSL_DISTRO_NAME=Ubuntu-20.04
+WT_SESSION=4e7b8725-3d72-40fc-9810-2634b20b0c23
+NAME=DESKTOP-NA2NB2H
+PWD=/mnt/c/Users/vincb/Documents/Systeme/WikiTPs/Bash
+LOGNAME=vbridonneau
+MOTD_SHOWN=update-motd
+HOME=/home/vbridonneau
+LANG=C.UTF-8
+```
+
 ## Scripts bash
+
+Lorsque l'on souhaite écrire plusieurs commandes dans le but d'effectuer une tâche, il est utile de pouvoir les regrouper dans un même fichier appelé script.
+Dans ce qui suit, nous allons voir comment gérer les arguments d'un script, comment écrire des conditions et pour finir, comment écrire des boucles. 
 
 ### Paramètres
 
-Comme pour des programmes C, il est également possible de paramétrer des scripts bash :
+Comme pour des programmes C, il est possible de paramétrer des scripts bash :
 
 ```bash
 bash monScript.sh arg1 arg2 ...
 ```
 
-Il est possible d'accéder à la valeur des arguments dans un script grace au symbole $ suivit de l'indice de l'argument.
-Par exemple on pourra écrire :
+Pour accéder à la valeur des arguments dans un script, on utilise le symbole $ suivit de l'indice de l'argument.
+Un seul indice possède un statut à part, c'est ``$0``.
+Il fait référence au nom du programme et peut être vu comme un équivalent de `argv[0]` en C. 
+On pourra écrire le script suivant si l'on souhaite accéder au nom du script aisni qu'au neuf premiers arguments :
 
 ```bash
 nomDuProgramme=$0
@@ -145,50 +198,26 @@ arg2=$2
 arg9=$9
 ```
 
-Il n'est cependant pas possible d'accéder au dixième argument en écrivant $10.
-Pour pouvoir y accéder, il faudra appeler la commande `shift` qui a pour effet de décaler de 1 les arguments.
-Ainsi, après un appel à `shift`, $1 aura la valeur du second argument et $9 celle du dixième.
+**Attention :** Même si on peut passer en argument plus de dix valeurs en argument,
+il n'est cependant pas possible d'accéder au dixième et au suivant en utilisant par exemple la syntaxe $10.
+Pour pouvoir y accéder, il faudra appeler la commande `shift` qui a pour effet de décaler les arguments de 1.
+Ainsi, après un appel à `shift`, $1 fera référence au second argument et $9 au dixième.
+Seul $0 n'est pas affecter par ``shift`` et stocke toujours le nom du script en cours d'exécution.
 
-### Variables spéciales
-
-Certaines métadonnées d'un script peuvent être accessibles comme par exemple :
-
-| Nom | Description                                      |
-| --- | ------------------------------------------------ |
-| $?  | statut renvoyé par la dernière commande exécutée |
-| $@  | liste des arguments d'un script                  |
-| $\* | similaire à $@                                   |
-| $#  | nombre d'arguments passés à un script bash       |
-
-### Boucles
-
-Les boucles permettent d'itérer sur une séquence d'instructions. En Bash, les boucles les plus couramment utilisées sont la boucle `for` et la boucle `while`.
-
-La boucle `for` fonctionne comme suit :
-
+Voici un exemple manipulant les arguments d'un programme
 ```bash
-for variable in commande
-do
-    # des choses à faire
-done
+programme=$0
+arg1=$1
+
+echo "Nom du programme : $programme, premier argument : $arg1"
 ```
-
-Par exemple, si on veut parcourir tous les fichiers d'un répertoire, on peut écrire :
-
+En bonus, voici un exemple permettant d'obtenir le dixième argument avec `shift` :
 ```bash
-for variable in `ls`
-do
-    # des choses à faire
-done
-```
+# Un exemple d'utilisation de shift
 
-La boucle `while` s'utilise d'une façon similaire :
-
-```bash
-while condition
-do
-    # Commandes
-done
+echo "9ème argument $9"
+shift
+echo "10ème argument $9"
 ```
 
 ### Conditions
@@ -235,6 +264,98 @@ Et également des opérations sur les chaines de caractères :
 | =         | vérifie si deux chaines sont égales         | [ $s1 = $s2 ]  |
 | !=        | vérifie si deux chaines sont différents     | [ $s1 != $s2 ] |
 | -z        | vérifie si une chaine de caractère est vide | [ -z $chaine ] |
+
+
+
+### Boucles
+
+Les boucles permettent d'itérer sur une séquence d'instructions. En Bash, les boucles les plus couramment utilisées sont la boucle `for` et la boucle `while`.
+
+La boucle `for` fonctionne comme suit :
+
+```bash
+for variable in commande
+do
+    # des choses à faire
+done
+```
+
+Par exemple, si on veut parcourir tous les fichiers d'un répertoire, on peut écrire :
+
+```bash
+for fichier in `ls`
+do
+    # des choses à faire
+done
+```
+
+La boucle `while` s'utilise d'une façon similaire :
+
+```bash
+while condition
+do
+    # Commandes
+done
+```
+
+Voici l'exemple d'une boucle affichant les nombres de 0 à 10 et leur carré
+
+```sh
+for nombre in `seq 0 10`
+do
+    echo $nombre $[nombre*nombre]
+done
+```
+
+### Variables spéciales
+
+Certaines métadonnées d'un script peuvent être accessibles comme par exemple :
+
+| Nom | Description                                      |
+| --- | ------------------------------------------------ |
+| $?  | statut renvoyé par la dernière commande exécutée |
+| $@  | liste des arguments d'un script                  |
+| $\* | similaire à $@                                   |
+| $#  | nombre d'arguments passés à un script bash       |
+
+Ces variables sont utiles à bien des usages.
+Avec elles, on peut par exemple vérifier si un script à bien reçu le bon nombre d'argument, ou si une commande c'est terminé sans problème. 
+
+```bash
+programme=$0
+arg1=$1
+
+echo "Nom du programme : $programme, premier argument : $arg1"
+echo "Nombre d'arguments : $#"
+echo "Liste des arguments : $@"
+echo "Premier argument : $arg1"
+```
+
+Voici un exemple reprenant tous les concepts que l'on a vu.
+Son but est de parcourir les fichiers d'un répertoire et d'afficher leur taille (la commande s'appelle ``du`` voir plus bas) :
+
+```bash
+if [ $# -ne 1 ]
+then
+    echo "Usage $0 [rep]"
+    exit 1
+elif [ -e $1 ] && ! [ -d $1 ]
+then
+    echo "$1 n'est pas un répertoire"
+    exit 1
+else
+    echo "$1 ne fait pas référence à un fichier ni à un répertoire"
+    exit 1
+fi
+REP=$1
+for fichier in `ls $REP`
+do
+    if [ -f $fichier ]
+    then
+        du -h $fichier
+    fi
+done
+```
 
 ## Quelques commandes utiles
 
