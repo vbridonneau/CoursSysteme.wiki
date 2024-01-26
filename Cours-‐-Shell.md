@@ -343,9 +343,6 @@ elif [ -e $1 ] && ! [ -d $1 ]
 then
     echo "$1 n'est pas un répertoire"
     exit 1
-else
-    echo "$1 ne fait pas référence à un fichier ni à un répertoire"
-    exit 1
 fi
 REP=$1
 for fichier in `ls $REP`
