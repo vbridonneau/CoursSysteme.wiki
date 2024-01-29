@@ -5,11 +5,11 @@
 | Fonction | Description |
 | --- | :---: |
 | `fork` | Création d'un processus |
-| `wait` | Attente d'un processus fils quelquonque |
+| `wait` | Attente d'un processus fils quelconque |
 | `waitpid` | Attente d'un processus fils en mentionnant son pid |
 | `wait` | Attente d'un processus fils |
 | `exit` | Permet de sortir d'un processus fils |
-| `_exit` | Permet de sortir d'un processus fils sans appelé de fonctions `atexit` ou `on_exit` |
+| `_exit` | Permet de sortir d'un processus fils sans appeler de fonctions `atexit` ou `on_exit` |
 | `atexit` | Exécuter une fonction lorsque `exit` est appelée |
 | `on_exit` | Exécuter une fonction avec un paramètre lorsque `exit` est appelée |
 | `getpid` | Obtention de l'identifiant d'un processus |
@@ -55,8 +55,8 @@ if (!pidFils) {
 
 Lorsque le fils d'un processus termine, celui-ci envoit un *signal* à son père (souvent `SIGCHLD`) pour lui indiquer qu'il a terminé de s'exécuter.
 Un tel signal est émis quand un processus fils appelle `_exit` ou `exit`.
-En ce qui concerne le père, il peut ou non continuer son exécution, mais il devra à un moment attendre que ses fils termine de s'exéuter pour pouvoir terminer.
-S'il ne le fait pas, ces processus seront considérés comme des démons et rattaché au processus `init`.
+En ce qui concerne le père, il peut ou non continuer son exécution, mais il devra à un moment attendre que ses fils termine de s'exécuter pour pouvoir terminer.
+S'il ne le fait pas, ces processus seront considérés comme des démons et rattachés au processus `init`.
 Pour attendre un processus, le parent peut appeler l'une des deux fonctions `waitpid` ou `wait`:
 ```C
 #include <sys/types.h>
