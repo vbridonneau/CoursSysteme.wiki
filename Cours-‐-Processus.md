@@ -52,7 +52,9 @@ if (!pidFils) {
 ```
 
 Pour bien comprendre ce qu'il se passe, on peut illustrer le principe de la création de nouveaux processus avec le schéma suivant :
+
 [[https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/Processus.png|alt=octorat]]
+
 Une autre façon de comprendre ce qu'il se passe est de voir l'appel à `fork` comme une duplication de tous les états d'un processus (code, variabales globales, pile, tas et fichiers ouverts).
 Avant d'appeler fork, il n'y a qu'un processus.
 Lorsque fork est appelée, un deuxième apparait, copie du premier, avec donc, sa propre pile, ses variables indépendantes (dont les valeurs sont les mêmes que celles du premier), etc. .
