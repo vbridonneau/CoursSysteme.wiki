@@ -17,6 +17,8 @@ Les threads possèdent certains avantages comme un changement de contexte moins 
 | `pthread_mutex_init` | Initialisation dynamique d'un mutex |
 | `pthread_mutex_destroy` | Destruction d'un mutex créé par `pthread_mutex_init` |
 
+**Notes :** La compilation d'un programme utilisant l'une des fonctions de la bibliothèque `pthread` nécessite de renseigner l'option `-pthread` à gcc afin de lier la bibliothèque à un programme.
+
 ### Création d'un thread
 
 La création d'un thread se fait via un appel à la fonction `pthread_create` dont le prototype est le suivant :
@@ -64,3 +66,28 @@ Le prototype de ``pthread_exit`` est le suivant :
 
 void pthread_exit(void *retval);
 ```
+
+Cette fonction est appelée pour sortir d'un thread et renvoyer au thread principal une valeur d'un type quelconque via l'argument `retval`.
+Pour récuper cette valeur, et de manière générale pour attendre un thread depuis un thread principal, on utilise la fonction `pthread_join` dont voici le prototype :
+
+```C
+#include <pthread.h>
+
+int pthread_join(pthread_t thread, void **retval);
+```
+
+Les deux arguments de cette fonction sont :
+
+- ``thread`` : l'idenfiant du thread que l'on attend.
+- `retval` : un pointeur vers une variable pour récupérer le résultat passé en argument à `pthread_exit`. Si on souhaite ignorer cette valeur, il suffit de passer `NULL` à la fonction.
+
+Cette fonction est l'équivalent de ``wait`` avec les processus, les différences étant que l'on doit impérativement préciser quel thread est attendue et que l'on peut récupérer facilement un résultat à la fin de l'exécution d'un thread via le second paramètre de `pthread_join`.
+
+### Attributs d'un thread
+
+Lorsque l'on crée un thred, il est possible que l'on ait des besoins spécifiques.
+Par exemple, il est possible de vouloir dire que l'on sait à l'avance qu'un thread ne sera pas joignable ou que l'on souhaite plus d'espace pour la pile d'appel.
+Pour répondre à ce besoin, il est possible de changer les attributs d'un threads via la structure `pthread_attr_t`.
+L'implémentation de cette structure dépend du système d'exploitation.
+Ainsi, pour garantir au mieux la portabilité d'un programme, il est recommandé d'utiliser les fonctions de la famille `pthread_attr_*` qui permette de mettre à jour cette structure.
+Parmis elles, on trouve notamment les deux fonctions servant à initialiser et à détruire les attibuts de thread : `pthread_attr_init` et `pthread_attr_destroy` respectivement.
