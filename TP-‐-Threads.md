@@ -27,6 +27,16 @@ Puis, à la fin de l'exécution des threads, affiche la valeur du compteur.
 3. Complétez le programme avec les bons includes et la variable globale afin que le code soit correcte.
 4. Compilez votre programme et tester le. Quelle valeur est affichée ? Est-ce normale ?
 
+<h4> Utilisation des mutexs </h4>
+
+Pour pallier ce problème, nous allons protéger l'accès à la variable compteur par un mutex :
+
+5. Rajoutez une variable globale `mutex` que vous initialiserez de façon statique.
+
+Il ne nous reste plus qu'à mettre une barrière avant d'incrémenter le compteur :
+
+6. Utilisez votre mutex pour protéger la mise à jour du compteur.
+
 ### Découpage de tâche
 
 Dans cette exercice on se propose d'écrire un programme effectuant le découpage d'un calcul très long et d'affecter un thread par morceau issu de ce découpage.
