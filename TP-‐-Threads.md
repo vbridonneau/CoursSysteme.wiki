@@ -73,3 +73,17 @@ Maintenant que l'on a la structure pour effectuer le découpage, nous allons pou
 3. Ecrivez la fonction `somme`. On supposera que l'argument passé en paramètre est une varaible de type `arg_t`.
 
 4. Ecrivez le reste du programme afin de créer les threads et d'effectuer la somme, puis d'afficher le résultat dans le terminal.
+
+### Produit Scalaire
+
+Dans cette partie, on consid`ere deux tableaux de nombres flottants u et v, de taille n.
+On souhaite calculer la somme $u[0] * v[0] + u[1] * v[1] + ... + u[n − 1] * v[n − 1]$.
+Afin d’optimiser cette tâche, vous devez implémenter une version parallèle du calcul de cette
+somme en utilisant des threads.
+
+Le calcul doit être divisé en `p` tâches indépendantes, chacune étant chargée de calculer une somme partielle de termes consécutifs et de taille similaire.
+Les sommes partielles sont ensuite combinées pour produire la somme finale.
+Pour ce faire, dans la fonction que vous êtes en train d'écrire pour chaque thread.
+Vous devrez mettre à jour la somme globale. Vous devez également penser à protéger l'accès à cette variable.
+
+Pour cet exercice, on pensera à traiter les cas ou `p` ne divise pas la taille des tableaux `u` et `v`.
