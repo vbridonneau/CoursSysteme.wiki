@@ -78,7 +78,7 @@ Maintenant que l'on a la structure pour effectuer le découpage, nous allons pou
 
 Dans cette partie, on consid`ere deux tableaux de nombres flottants u et v, de taille n.
 On souhaite calculer la somme
-$$\sum_{k=0}^{n-1} = u[0] * v[0] + u[1] * v[1] + ... + u[n − 1] * v[n − 1]$$
+$$\sum_{k=0}^{n-1} u[k] * v[k] = u[0] * v[0] + u[1] * v[1] + ... + u[n − 1] * v[n − 1]$$
 Afin d’optimiser cette tâche, vous devez implémenter une version parallèle du calcul de cette
 somme en utilisant des threads.
 
