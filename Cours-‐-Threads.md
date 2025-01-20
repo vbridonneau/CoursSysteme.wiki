@@ -48,6 +48,7 @@ Ensuite, il est possible de paramétrer la création d'un thread via la variable
 Enfin, et c'est une des différences avec les processus, un thread ne commence pas son exécution à l'endroit où `pthread_create` est appelée.
 Un thread commence son exécution en appelant directement la fonction qui lui est passée en paramètre.
 C'est à cela que sert le paramètre `start_routine` : c'est un pointeur de fonction qui contient l'adresse de la fonction à appeler.
+
 Si on regarde attentivement, la fonction `start_routine` que l'on passe en paramètre, prend un argument en paramètre.
 Cet argument est donné via le paramètre `arg` à la fonction lors de son appel.
 Si l'on ne souhaite pas en donner, il faut quand même que la fonction que l'on passe en paramètre prenne un argument et on passe à `pthread_create` ``NULL``.
