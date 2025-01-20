@@ -28,9 +28,9 @@ Dans la suite, nous allons voir une liste d'appel système permettant de manipul
 ## Bonnes pratiques
 
 Lorsqu'on effectue un appel système en C, il convient de toujours vérifier la valeur de retour.
-Comme évoqué précédemment cette valeur est négative égale à -1 (sauf dans certains cas particuliers).
-Ainsi, lorsque l'on effectue des appels systèmes, il faut être vigilant et s'assurer que tous c'est bien passer.
-Dans ce but, on pourra par exemple par exemple utiliser une fonction `verification` qui servira à gérer le retour d'un appel système :
+Comme évoqué précédemment cette valeur négative est égale à -1 (sauf dans certains cas particuliers).
+Ainsi, lorsqu'on effectue des appels systèmes, il faut être vigilant et s'assurer que tous s'est bien passé.
+Dans ce but, on pourra par exemple utiliser une fonction `verification` qui servira à gérer le retour d'un appel système :
 
 ```C
 void verification(int codeErreur) {
@@ -43,7 +43,7 @@ void verification(int codeErreur) {
 
 ## Systeme de fichier
 
-Les appels systèmes présentés ici permettent de manipuler des fichiers :
+Les appels systèmes présentés ci-dessous permettent de manipuler des fichiers :
 
 | Appel système | Description |
 | :---: | :---: |
