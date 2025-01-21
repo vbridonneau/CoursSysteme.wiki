@@ -23,7 +23,7 @@ int estPremier(int n);
 
 On va maintenant pouvoir créer notre fonction `crible` avec le prototype suivant :
 ```C
-int crible(int *premiers, int N);
+int *crible(int *taille, int N);
 ```
 Cette fonction calcule donc un crible d'Érathostène et stocke les nombres prmiers dans le tableau `premiers`. Le paramètre `N` correspond à la borne évoquée précédement.
 Le retour de la fonction correspond au nombre de nombres premiers trouvés.
@@ -69,13 +69,14 @@ On se propose d'utiliser le programme suivant :
 #define N 100000000
 
 int main() {
-    int premiers[N];
-    int nbPremiers = crible(premiers, N);
+    int taille;
+    int *premiers = crible(&taille, N);
     int i;
     for (i = 0; i < nbPremiers; i++) {
         printf("%d ", premiers[i]);
     }
     printf("\n");
+    free(premiers);
     return 0;
 }
 ```
