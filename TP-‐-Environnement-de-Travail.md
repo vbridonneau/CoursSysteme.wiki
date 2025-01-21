@@ -208,7 +208,7 @@ Pour cela on va lancer notre programme avec valgrind avec l'option suivante :
 ```bash
 valgrind --vgdb=yes --vgdb-error=0 ./program
 ```
-Valgrind va alors ce lancer, mais notre programme sera mis en pause avant même de rentré dans la fonction main.
+Valgrind va alors se lancer, mais notre programme sera mis en pause avant même de rentré dans la fonction main.
 Dans les quelques lignes que nous montre valgrind, on trouve une série d'instructions expliquant comment utiliser gdb avec valgrind pour que notre programme se lance.
 - Cherchez dans la sortie de valgrind les commandes à rentré dans gdb pour pouvoir lancer notre programme. Lancez les.
 
