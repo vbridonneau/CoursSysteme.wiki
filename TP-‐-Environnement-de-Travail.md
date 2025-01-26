@@ -129,9 +129,7 @@ Dans cet exercice nous allons nous concentrer sur des **Makefile** pour des proj
 De manière général un fichier **Makefile** pour des projets C commence très souvent par contenir les informations relatives au sources du projet (fichiers contenant le code de notre projet) ainsi que le nom de l'exécutable, le compilateur et ses options, les bibliothèques (`-lm` pour les fonctions mathématiques).
 
 ```Makefile
-SRC_DIR = # Le répertoire contenant les fichiers sources.
 SRC= # Les sources.
-OBJ_DIR = # Le répertoire contenant les fichiers sources.
 OBJ= # Les fichiers objets (fichiers compilés).
 TEST= # Le nom de l'exécutable pour tester la bibliothèque.
 CC=gcc # Le compilateur.
