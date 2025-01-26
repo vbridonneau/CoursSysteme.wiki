@@ -23,6 +23,8 @@ Utilisez la commande `top` afin que celle-ci montre :
 1. Les programmes lancés par vous.
 2. Les performances de votre machine.
 
+Vous pouvez obtenir ces informations en utilisant la commande `btop` qui propose une interface plus moderne.-
+
 ## Exercices :
 
 ### Débogage avec gdb
@@ -101,14 +103,15 @@ Une chose importante à remarquer est que les commandes `step` et `next` ont un 
 
 Notre objectif ici est d'automatiser la compilation d'un projet C ainsi que l'exécution et le débogage de ce projet.
 Pour cela nous allons créer un fichier appelé **Makefile** qui contiendra toutes les directives nécessaires à cette fin.
-L'objectif avec un tel fichier est de pouvoir réaliser la compilation, l'exécution ainsi que le débogage avec des commandes courtes et faciles à manipuler.
-
+Pour illustrer l'utilisation d'un Makefile, nous allons reprendre l'exemple réalisé lors du TP sur la création d'une bibliothèque.
+Pour ce faire, commencez par récuperer le projet dans les ressources github et placez les dans un répertoire de travail.
+L'objectif d'un Makefile est de pouvoir réaliser la compilation, l'exécution ainsi que le débogage avec des commandes courtes et faciles à manipuler.
+Voici quelques exemples.
 
 La compilation d'un projet se fera en lançant la commande :
 ```sh
 make
 ```
-
 
 L'exécution du projet se fera en lançant la commande :
 ```sh
@@ -120,6 +123,8 @@ Le débogage du projet se fera en lançant la commande :
 make debug
 ```
 
+La création d'une bibliothèque 
+
 Dans cet exercice nous allons nous concentrer sur des **Makefile** pour des projets écrits en C.
 De manière général un fichier **Makefile** pour des projets C commence très souvent par contenir les informations relatives au sources du projet (fichiers contenant le code de notre projet) ainsi que le nom de l'exécutable, le compilateur et ses options, les bibliothèques (`-lm` pour les fonctions mathématiques).
 
@@ -128,7 +133,7 @@ SRC_DIR = # Le répertoire contenant les fichiers sources.
 SRC= # Les sources.
 OBJ_DIR = # Le répertoire contenant les fichiers sources.
 OBJ= # Les fichiers objets (fichiers compilés).
-EXEC= # Le nom de l'exécutable.
+TEST= # Le nom de l'exécutable pour tester la bibliothèque.
 CC=gcc # Le compilateur.
 FLAGS= # Les options du compilateur.
 LIBS= # Les librairies (s'il y en a).
@@ -144,7 +149,7 @@ Dans un Makefile, une règle définit comment créer un ou plusieurs fichiers ci
 cible: dependances
     commandes
 ```
-Si l'on souhaite créer le fichier *cible* à partir d'un terminal, il suffit de lancer `make cible` et la cible sera exécuter.
+Si l'on souhaite créer le fichier *cible* à partir d'un terminal, il suffit de lancer `make cible` et la cible sera créée.
 
 Dans notre projet, toutes les sources sont des fichiers .c contenus dans le répertorie **src**. Les sources associées seront les mêmes fichiers mais avec l'extension **.o**. Il existe une façon simple de faire correspondre un nom du fichier **.c** avec un fichier **.o** avec l'aide du caractère **%**.
 C'est ce caractère qui permet d'être générique et de ne pas avoir à faire une règle par nom de fichier objet.
@@ -157,11 +162,26 @@ Par exemple, le code suivant utilise ces concepts pour convertir des fichiers so
 
 2. Compléter et adapter ce code pour créer une règle générique permettant de créer un ficher objet à partir du fichier source qui lui correspond. **Note** : les fichiers sources sont dans un répertoire source et les objets seront placés dans un répertoire objet.
 
-Maintenant que l'on a créé les fichiers objets, il va nous falloir les regrouper pour créer l'exécutable.
+Maintenant qu'une règle existe pour convertir les fichiers sources en fichier objets, il est temps de créer la bibliothèque.
+
+3. Donner la règle permettant de créer une bibliothèque statique. **Note:** on oubliera pas de mettre les dépendances vers les fichiers objets.
+
+Maintenant que l'on a créé la bibliothèque, il va nous falloir créer la règle principale du Makefile.
 Pour cela on veut créer une règle qui, quand la commande `make` sans argument est lancée compile notre projet.
 Pour identifier ce cas précis, on définit une règle spéciale appelée `all`.
 
-3. Écrire la règle `all` afin qu'elle compile l'ensemble des fichiers objets et crée l'exécutable. **Note:** on oubliera pas de mettre les dépendances vers les fichiers objets.
+4. Écrire la règle `all` afin qu'elle puisse créer la bibliothèque.
+
+Pouvoir créer une bibliothèque, c'est bien, mais pouvoir la tester, c'est encore mieux.
+Nous allons donc créer une règle permettant de créer et d'exécuter des tests.
+Ces tests sont situés dans le répertoire **test/**.
+
+5. Écrire une règle permettant de créer et d'exécuter les tests contenus dans le répertoire **test**.
+
+Une dernière chose que l'on veut pouvoir réaliser avec un Makefile c'est de supprimer les fichiers créés à partir des règles précédantes, à savoir les tests, la bibliothèque ainsi que les fichiers objets.
+Pour cela, on va écrire une règle `clean` faisant le ménage dans les fichiers.
+
+6. Écrire la règle `clean` supprimant les fichiers objets ainsi que la bibliothèque et les tests. 
 
 ## Pour aller plus loin
 
