@@ -360,13 +360,13 @@ Son prototype est le suivant :
 int clone(int (*fn)(void *), void *stack, int flags, void *arg, ...
 /* pid_t *parent_tid, void *tls, pid_t *child_tid */ );
 ```
-Les différences avec `fork` se résume au points suivants:
-- Au lieu de revenir à l'appel de clone, le fils appel directement la fonction `fn`.
-- On doit préciser ou s'exécutera le fils. Cela se fait en précisant l'argument `stack` qui indique ou sera la pile pour le processus créé.
+Les différences avec `fork` se résument aux points suivants:
+- Au lieu de revenir à l'appel de clone, le fils appelle directement la fonction `fn`.
+- On doit préciser où s'exécutera le fils. Cela se fait en précisant l'argument `stack` qui indique où sera la pile pour le processus créé.
 
 Pour cet appel système, il faut allouer soit même de la mémoire dans le tas afin qu'une fonction y soit exécutée (On doit tout faire soit même).
-Il est à noté que la mémoire à allouer pour renseigner la pile peut être obtenue avec l'appel système `mmap` en donnant l'option `MAP_STACK`.
-Attention à bien considérer qu'une pile décroit (les addresses *grandissent* en descendant).
+Il est à noter que la mémoire à allouer pour renseigner la pile peut être obtenue avec l'appel système `mmap` en donnant l'option `MAP_STACK`.
+Attention à bien considérer qu'une pile décroit (les addresses sont empilées par ordre décroissantes).
 Ainsi, l'adresse à donner correspond à la dernière adresse du tableau allouer et non la première.
  
 Même si `fork` et `clone` sont différents dans la manière de fonctionner, on peut toutefois utiliser `clone` pour créer un nouveau processus.
