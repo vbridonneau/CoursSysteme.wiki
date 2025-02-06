@@ -28,7 +28,7 @@ Une autre façon de communiquer entre les processus est d'utiliser la fonction `
 
 3. Ajouter la création d'un processus dans le processus principal pour que ce soit un fils de ce dernier qui fasse l'affichage de la somme dans la console.
 
-### Plus grande voyelle dans un fichier
+## Plus grande voyelle dans un fichier
 
 Dans l'exercice qui suit, notre but est de compter les voyelles présentes dans dans des fichiers et, pour chacun, de dire quelle est la voyelle la plus représentée.
 Pour ce faire, nous allons créer un programme qui prend en argument les fichiers à traiter et qui, pour chacun, crée un nouveau processus (via `fork`), appelle un fonction pour compter le nombre de voyelle dans le fichier et renvoie, par le status (argument de `exit`) la voyelle avec la plus grande occurence.
@@ -46,7 +46,7 @@ Il ne nous reste plus qu'à utiliser cette fonction et `fork` pour compter les v
 
 3. Codez la boucle `for` permettant d'attendre les processus et d'afficher, pour chaque fichier, la voyelle de plus grande occurence.
 
-### Nombre de noeud d'un arbre
+## Nombre de noeud d'un arbre
 
 Pour cet exercice, notre but est de compter le nombre de noeud que possède un arbre binaire d'une certaine hauteur `h`.
 Pour ce faire, nous allons implémenter une fonction récursive `arbre` dont le but est de créer les processus via des appels à `fork`, puis de récupérer via le status et la fonction ``wait`` le nombre de noeud créé par les processus fils.
