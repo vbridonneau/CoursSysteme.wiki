@@ -2,6 +2,32 @@
 
 ## Un peu de topologie
 
+### Création d'une chaîne de processus
+
+Dans cet exercice, l'objectif est de créer une ligne de processus d'une certaine hauteur `H`. Pour ce faire, nous allons réutiliser les fonctions `fork` et `wait` afin de pouvoir créer et attendre des processus. L'objectif est de créer `H` processus de la façon suivante : un processus crée un processus fils, attend que son fils termine puis fais un calcul (on pourra simuler le temps de calcul par une pause) et enfin affiche son identifiant de processus ainsi que celui de son père termine son exécution.
+
+1. Écrire une version itérative permettant de créer une chaine de `H` processus en utilisant une boucle `for`. On pourra définir `H` comme une constante.
+
+2. Écrire une version récursive de la ligne.
+
+On peut s'assurer que l'on a bien créé une chaine de processus à partir de l'affichage en sortie.
+
+3. Comment s'assurer que l'on a bien créé une ligne de processus ?
+
+### Création d'une étoile de processus
+
+Mainteneant que l'on sait créer une chaîne de processus, on peut essayer d'aller plus loin et de créer une étoile de processus. Une étoile de processus consiste en un processus central et un certain nombre de processus fils.
+
+1. Créer une étoile de processus. Le nombre de processus fils créé pourra être stocké dans une constant `H` comme dans le précédent exercice. (Vous pouvez réfléchir à un moyen d'adapter le code utiliser pour produire une chaîne  de processus et l'adapter à l'étoilé).
+
+Pour ajouter un peu d'interêt à notre programme, on peut essayer de communiquer des informations entre les processus. Dans un premier temps, on pourra essayer de communiquer au processus principal une valeur aléatoire comprise entre 1 et 10 (inclus) et d'afficher la somme dans le père. 
+
+2. En utilisant la fonction `wait` et le status que l'on peut passer en argument, faîtes en sorte que les processus fils renvoit un nombre aléatoire compris entre 1 et 10 inclus.
+
+Une autre façon de communiquer entre les processus est d'utiliser la fonction `pipe` pour communiquer entre les processus. En utilisant une telle fonction, il est possible, via les entrées et sorties standards redirigés, ainsi qu'en utilisant les fonctions `write` et `read` d'envoyer/recevoir des chaînes de caractères entre les processus.
+
+3. Ajouter la création d'un processus dans le processus principal pour que ce soit un fils de ce dernier qui fasse l'affichage de la somme dans la console.
+
 ### Plus grande voyelle dans un fichier
 
 Dans l'exercice qui suit, notre but est de compter les voyelles présentes dans dans des fichiers et, pour chacun, de dire quelle est la voyelle la plus représentée.
