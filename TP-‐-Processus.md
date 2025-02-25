@@ -40,7 +40,7 @@ Commençons par la fonction qui compte les voyelles.
 unsigned char compterVoyelle(const char *nomFichier);
 ```
 
-**Note**: On pourra utiliser le code suivant pour savoir si un caractère `c` est une voyelle o* non :
+**Note**: On pourra utiliser le code suivant pour savoir si un caractère `c` est une voyelle ou non :
 
 ```C
 if(strchr("aeiouyAEIOUY", c) != NULL) {
