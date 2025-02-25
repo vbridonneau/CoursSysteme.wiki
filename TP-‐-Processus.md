@@ -30,21 +30,29 @@ Une autre façon de communiquer entre les processus est d'utiliser la fonction `
 
 ## Plus grande voyelle dans un fichier
 
-Dans l'exercice qui suit, notre but est de compter les voyelles présentes dans dans des fichiers et, pour chacun, de dire quelle est la voyelle la plus représentée.
-Pour ce faire, nous allons créer un programme qui prend en argument les fichiers à traiter et qui, pour chacun, crée un nouveau processus (via `fork`), appelle un fonction pour compter le nombre de voyelle dans le fichier et renvoie, par le status (argument de `exit`) la voyelle avec la plus grande occurence.
+Dans l'exercice qui suit, notre but est de compter, pour un fichier donné, le nombre de voyelles qu'il contient.
+Pour ce faire, nous allons créer un programme qui prend en argument les fichiers à traiter et qui, pour chacun, crée un nouveau processus (via `fork`), appelle un fonction pour compter le nombre de voyelle dans le fichier et renvoie, par le status (argument de `exit`) le nombre de voyelles présent dans le fichier.
 Commençons par la fonction qui compte les voyelles.
 
 1. Créez une fonction ``compterVoyelle`` permettant, pour un fichier donné, de retourner la voyelle de plus grande occurence qu'il contient. Voici son prototype :
 
 ```C
-char compterVoyelle(const char *nomFichier);
+unsigned char compterVoyelle(const char *nomFichier);
+```
+
+**Note : ** On pourra utiliser le code suivant pour savoir si un caractère `c` est une voyelle o* non :
+
+```C
+if(strchr("aeiouyAEIOUY", c) != NULL) {
+    /* Faire quelque chose. */
+}
 ```
 
 Il ne nous reste plus qu'à utiliser cette fonction et `fork` pour compter les voyelles par fichier. Pour ce faire, notre programme comportera deux boucles : une pour créer les processus et une pour les attendres afin de d'afficher le résultat.
 
-2. Codez la boucle ``for`` permettant la création des processus. Pour chaque processus créé, le père mémorise le `pid` de son fils dans un tableau et le fils lui, exécute la fonction puis sort du programme en passant en status la voyelle de plus grande occurence du fichier traité.
+2. Codez la boucle ``for`` permettant la création des processus. Pour chaque processus créé, le père mémorise le `pid` de son fils dans un tableau et le fils lui, exécute la fonction puis sort du programme en passant en status le nombre de voyelle du fichier traité.
 
-3. Codez la boucle `for` permettant d'attendre les processus et d'afficher, pour chaque fichier, la voyelle de plus grande occurence.
+3. Codez la boucle `for` permettant d'attendre les processus et afficher ensuite le fichier contenant le plus de voyelle.
 
 ## Nombre de noeud d'un arbre
 
