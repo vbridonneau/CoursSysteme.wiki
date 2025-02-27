@@ -325,6 +325,70 @@ int execvpe(const char *file, char *const argv[],
                 char *const envp[]);
 ```
 
+### Écriture entre les processus
+
+Il est possible de transmettre des informations entre les processus.
+Pour ce faire, on peut utiliser l'appel système `pipe` ouvrant un canal de communication unidirectionnel entre deux processus.
+De ce fait on va pouvoir échanger des informations entre deux processus de telle manière à ce qu'un des processus puisse écrire des informations (en utlisant `write` par exemple) et l'autre puisse les recevoir (en utilisant `read`).
+L'appel système `pipe` est défini comme suit sur la plupart des architectures:
+
+```C
+#include <unistd.h>
+
+int pipe(int pipefd[2]);
+```
+
+Les deux arguments passés en paramètre à la fonction permettent d'identifier les extrémités servant à communiquer.
+Lorsque l'appel se termine, `pipefd[0]` est le descripteur de fichier permettant de lire des informations et `pipefd[1]` est celui qui permet d'écrire.
+Il est important de faire cet appel avant de faire appel à la fonction `fork` afin que le père et le fils aient les mêmes descripteurs de fichiers et puissent communiquer.
+Il est également important d'avoir en tête que la communication entre les processus via un est unidirectionnel, ce qui veut dire que seul un processus pourra écrire tandis que l'autre ne pourra que lire les données.
+Si l'on veut pouvoir échanger dans les deux sens, il faudra faire deux cannaux en effectuant deux appels distincts à la fonction `pipe`.
+Pour garantir le caractère unidirectionnel des cannaux, il faudra fermer l'une des extrémités après la création des processus via un appel à l'appel système `close`.
+Le programme suivant, obtenu à partir du manuel de `pipe`, illustre le foncitonnement de pipe:
+
+```C
+#include <sys/types.h> // Pour pid_t
+#include <sys/wait.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h> // Pour read, write et pipe
+#include <string.h> // Pour strlen
+
+int main(int argc, char **argv) {
+    int fd[2];
+
+    if(pipe(fd) < 0) {
+        perror("pipe");
+        exit(EXIT_FAILURE);
+    }
+
+    if(fork() == 0) {
+        close(fd[1]); // Ferme l'extrémité lecture
+
+#define BUFFSIZE 101
+        char arg[BUFFSIZE];
+        while (read(fd[0], arg, BUFFSIZE) > 0) {
+            write(STDOUT_FILENO, arg, strlen(arg));
+        }
+
+        close(fd[0]); // Ferme le cannal
+        _exit(EXIT_SUCCESS);
+    } else {
+        close(fd[0]); // Ferme l'extrémité écrtiture
+
+        for(int i = 1; i < argc; ++i) {
+            write(fd[1], argv[i], strlen(argv[i]));
+            write(fd[1], "\n", 1);
+        }
+
+        close(fd[1]); // Ferme le cannal
+        wait(NULL);
+        exit(EXIT_SUCCESS);
+    }
+    return 0;
+}
+```
+
 ## Pour aller plus loin
 
 ### Envoie de signaux aux processus avec la commande kill
