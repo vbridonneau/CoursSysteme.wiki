@@ -54,6 +54,14 @@ Il ne nous reste plus qu'à utiliser cette fonction et `fork` pour compter les v
 
 3. Codez la boucle `for` permettant d'attendre les processus et afficher ensuite le fichier contenant le plus de voyelle.
 
+## Communication entre processus
+
+Dans cet exercice, l'objectif est de pouvoir communiquer entre plusieurs processus en utilisant des canneaux de communications.
+Ces cannaux peuvent être créés en utilsant l'appel système `pipe` permettant une communication unidirectionnelle entre deux processus, souvent un père et son fils.
+Dans cette exercice, nous allons utiliser ces processus pour créer une étoile de processus faire en sorte que chaque fils envoie un nombre aléatoire entre 1000 et 1999 inclus.
+Le père se chargera alors de sommer ces nombres et de d'afficher le résultat dans le terminal.
+Le nombre de fils à créer sera passé en argument à la fonction `main`. 
+
 ## Nombre de noeud d'un arbre
 
 Pour cet exercice, notre but est de compter le nombre de noeud que possède un arbre binaire d'une certaine hauteur `h`.
