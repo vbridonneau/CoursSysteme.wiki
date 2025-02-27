@@ -325,7 +325,7 @@ int execvpe(const char *file, char *const argv[],
                 char *const envp[]);
 ```
 
-### Écriture entre les processus
+### Communication entre les processus
 
 Il est possible de transmettre des informations entre les processus.
 Pour ce faire, on peut utiliser l'appel système `pipe` ouvrant un canal de communication unidirectionnel entre deux processus.
