@@ -363,7 +363,7 @@ int main(int argc, char **argv) {
     }
 
     if(fork() == 0) {
-        close(fd[1]); // Ferme l'extrémité lecture
+        close(fd[1]); // Ferme l'extrémité écriture
 
 #define BUFFSIZE 101
         char arg[BUFFSIZE];
@@ -374,7 +374,7 @@ int main(int argc, char **argv) {
         close(fd[0]); // Ferme le cannal
         _exit(EXIT_SUCCESS);
     } else {
-        close(fd[0]); // Ferme l'extrémité écrtiture
+        close(fd[0]); // Ferme l'extrémité lecture
 
         for(int i = 1; i < argc; ++i) {
             write(fd[1], argv[i], strlen(argv[i]));
