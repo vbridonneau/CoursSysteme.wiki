@@ -137,6 +137,18 @@ Dans cet exemple :
 - Un `TextView` est ajouté au centre de l'écran grâce aux contraintes. Il affiche le texte "Bonjour le monde !".
 Ce qui permet de centrer le texte dans l'écran est donné par les attributs `app:layout_constraintBottom_toBottomOf="parent"`, `app:layout_constraintLeft_toLeftOf="parent"`, `app:layout_constraintRight_toRightOf="parent"` et `app:layout_constraintTop_toTopOf="parent"`.
 
+## Les Activités
+
+### Cycle de vie d'une activité
+
+Le cycle de vie d'une activité est important pour comprendre comment les activités interagissent entre elles et comment elles réagissent aux événements.
+Une activité passe par plusieurs états tout au long de son cycle de vie.
+Les états principaux sont création, démarrage, reprise, pause, arrêt et destruction.
+Chaque état est associé à une méthode spécifique qui est appelée à ce moment-là.
+Ces méthodes sont `onCreate`, `onStart`, `onResume`, `onPause`, `onStop` et `onDestroy` respectivement.
+La figure suivante illustre le cycle de vie d'une activité :
+[[https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/activity_lifecycle.png|alt=activity_lifecycle]]
+
 ## Premières applications Android
 
 Dans les sections qui suivent, nous allons explorer quelques concepts de base pour créer nos premières applications Android.
@@ -626,6 +638,7 @@ public class MainActivity extends AppCompatActivity {
             case MotionEvent.ACTION_MOVE: // L'utilisateur a déplacé son doigt sur l'écran
                 int x = (int) event.getX();
                 int y = (int) event.getY();
+                /* ... */
                 break;
             case MotionEvent.ACTION_UP: // L'utilisateur a relâché l'écran
                 break;
@@ -641,6 +654,17 @@ Cette méthode est appelée chaque fois qu'un événement de toucher est détect
 Elle prend en paramètre un objet `MotionEvent` qui contient des informations sur l'événement de toucher.
 Dans notre cas, on récupère l'action de l'événement en utilisant `event.getAction()`.
 L'action de l'événement peut être `ACTION_DOWN` si l'utilisateur appuie sur l'écran ou `ACTION_UP` si l'utilisateur relâche l'écran.
+Si l'utilisateur déplace son doigt sur l'écran, l'action de l'événement est `ACTION_MOVE`.
+On peut récupérer les coordonnées du point touché en utilisant `event.getX()` et `event.getY()`.
+On peut afficher les coordonnées du point touché en utilisant un `Toast` par exemple (voir plus bas pour plus de détails).
+
+```java
+case MotionEvent.ACTION_MOVE: // L'utilisateur a déplacé son doigt sur l'écran
+    int x = (int) event.getX();
+    int y = (int) event.getY();
+    Toast.makeText(this, "Coordonnées : " + x + ", " + y, Toast.LENGTH_SHORT).show();
+    break;
+```
 
 ### Les capteurs
 
@@ -695,10 +719,10 @@ Enfin, on affiche le toast en utilisant `show()`.
 
 ### Afficher une image
 
-Dans cette application, nous allons voir comment afficher une image dans une application Android.
+Dans cette application, nous allons voir comment afficher une image dans une application Android pour quelle suive le mouvement de l'utilisateur.
 Pour cela, nous allons créer une application qui affiche une image à l'écran.
 L'image est stockée dans le dossier `res/drawable` de l'application.
-Pour ce faire, nous allons utiliser une image de croix disponible dans le dossier [[https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/croix.png|alt=octorat]].
+Pour ce faire, nous allons utiliser une image de croix disponible dans le dossier ressource du dépôt git de ce cours.
 L'image doit être stockée dans le dossier *AndroidStudioProjects/[Nom de votre projet]/app/src/main/res/drawable/* de l'application.
 Le code de l'activité `MainActivity` est le suivant :
 
@@ -735,18 +759,33 @@ public class MainActivity extends AppCompatActivity {
         });
 
         iw = findViewById(R.id.imageView);
+    }
 
-        /* Récupération des coordonnées */
-        int x = iw.getX();
-        int y = iw.getY();
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        super.onTouchEvent(event);
 
-        /* Fixer les coordonnées */
-        iw.setX(x + 100);
-        iw.setY(y + 100);
+        int action = event.getAction();
+
+        switch (action) {
+            case MotionEvent.ACTION_MOVE: // L'utilisateur a déplacé son doigt sur l'écran
+                int x = (int) event.getX();
+                int y = (int) event.getY();
+                iw.setX(x); // Déplacer l'image horizontalement
+                iw.setY(y); // Déplacer l'image verticalement
+                break;
+            default:
+                break;
+        }
+
+        return true;
     }
 }
 ```
 
+La gestion de la position de l'image est faite dans la méthode `onTouchEvent`.
+Pour récupérer les coordonnées de, l'image, on utilise `iw.getX()` et `iw.getY()`.
+Pour déplacer l'image, on utilise `iw.setX(x)` et `iw.setY(y)`.
 Ce qui importe le plus pour cette application est la gestion de l'image dans le fichier XML.
 Le code XML du fichier `activity_main.xml` est le suivant :
 
