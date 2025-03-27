@@ -623,6 +623,10 @@ public class MainActivity extends AppCompatActivity {
         switch (action) {
             case MotionEvent.ACTION_DOWN: // L'utilisateur a appuyé sur l'écran
                 break;
+            case MotionEvent.ACTION_MOVE: // L'utilisateur a déplacé son doigt sur l'écran
+                int x = (int) event.getX();
+                int y = (int) event.getY();
+                break;
             case MotionEvent.ACTION_UP: // L'utilisateur a relâché l'écran
                 break;
         }
@@ -694,7 +698,7 @@ Enfin, on affiche le toast en utilisant `show()`.
 Dans cette application, nous allons voir comment afficher une image dans une application Android.
 Pour cela, nous allons créer une application qui affiche une image à l'écran.
 L'image est stockée dans le dossier `res/drawable` de l'application.
-Pour ce faire, nous allons utiliser une image de croix disponible dans le dossierPour ce faire, nous allons utiliser une image de croix disponible dans le dossier [[https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/croix.png|alt=octorat]].
+Pour ce faire, nous allons utiliser une image de croix disponible dans le dossier [[https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/croix.png|alt=octorat]].
 L'image doit être stockée dans le dossier *AndroidStudioProjects/[Nom de votre projet]/app/src/main/res/drawable/* de l'application.
 Le code de l'activité `MainActivity` est le suivant :
 
@@ -731,6 +735,14 @@ public class MainActivity extends AppCompatActivity {
         });
 
         iw = findViewById(R.id.imageView);
+
+        /* Récupération des coordonnées */
+        int x = iw.getX();
+        int y = iw.getY();
+
+        /* Fixer les coordonnées */
+        iw.setX(x + 100);
+        iw.setY(y + 100);
     }
 }
 ```
