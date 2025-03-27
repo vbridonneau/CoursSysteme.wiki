@@ -1,0 +1,690 @@
+# Introduction à la programmation Android
+
+## Brève présentation de l'interface
+
+### Le Manifest
+
+C'est l'endroit où est stocké le fichier `AndroidManifest.xml`.
+Ce fichier contient plusieurs informations clés d'une application comme les permissions,
+les icônes et les différentes activités contenues dans l'application.
+Ce fichier est au format XML.
+Dans le cas d'une activité vide, il contient le code suivant :
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Appel"
+        tools:targetApi="31">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+```
+L'activité principale est donnée dans la balise `<activity>` qui contient le nom de l'activité : *MainActivity*.
+On peut également trouver d'autres informations comme l'icône représentant l'application sur le téléphone, donnée par
+`android:icon`, ou encore le nom de l'application donné par `android:label`.
+
+### Les Ressources
+
+Les ressources dans Android sont stockées dans le dossier `res` et contiennent plusieurs éléments importants pour l'application, notamment :
+
+- **Drawable (`res/drawable/`)** : Contient les images et formes graphiques utilisées dans l'application.
+- **Layout (`res/layout/`)** : Contient les fichiers XML qui définissent l'apparence des interfaces utilisateur.
+- **Values (`res/values/`)** : Contient des fichiers XML pour stocker les chaînes de caractères (`strings.xml`), les couleurs (`colors.xml`), les dimensions (`dimens.xml`) et les styles (`styles.xml`).
+- **Mipmap (`res/mipmap/`)** : Contient les icônes de l'application pour différentes résolutions d'écran.
+
+Exemple d'un fichier `res/values/strings.xml` :
+
+```xml
+<resources>
+    <string name="app_name">MonApplication</string>
+    <string name="hello_world">Bonjour le monde !</string>
+</resources>
+```
+
+### Le Code
+
+Le code de l'application Android est principalement écrit en **Java** ou **Kotlin**.
+La classe principale de l'application est généralement une activité qui hérite de `AppCompatActivity` et nommée MainActivity.
+
+Exemple d'une activité de base en **java** :
+
+```java
+package com.example.appel;
+
+import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}
+```
+
+Dans cet exemple :
+- La classe `MainActivity` hérite de `AppCompatActivity`.
+- `onCreate` est une méthode appelée au lancement de l'application. Elle est essentielle au cycle de vie de l'activité.
+- `setContentView(R.layout.activity_main)` définit l'interface utilisateur en utilisant le fichier XML `activity_main.xml` situé dans `res/layout/`.
+
+<h4>Exemple de Layout avec ConstraintLayout</h4>
+
+Le fichier `res/layout/activity_main.xml` définit l'interface utilisateur de l'application.
+Un des gestionnaires de mise en page les plus couramment utilisés est **ConstraintLayout**, qui permet d'organiser les éléments avec des contraintes flexibles.
+
+Exemple de `activity_main.xml` utilisant `ConstraintLayout` :
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bonjour le monde !"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+Dans cet exemple :
+- Le `ConstraintLayout` est utilisé comme conteneur principal.
+- Un `TextView` est ajouté au centre de l'écran grâce aux contraintes. Il affiche le texte "Bonjour le monde !".
+Ce qui permet de centrer le texte dans l'écran est donné par les attributs `app:layout_constraintBottom_toBottomOf="parent"`, `app:layout_constraintLeft_toLeftOf="parent"`, `app:layout_constraintRight_toRightOf="parent"` et `app:layout_constraintTop_toTopOf="parent"`.
+
+## Premières applications Android
+
+Dans les sections qui suivent, nous allons explorer quelques concepts de base pour créer nos premières applications Android.
+Parmis eux, nous allons voir comment créer une nouvelle activité,
+comment passer des données entre activités,
+comment gérer les événements de clic sur un bouton, 
+comment obtenir des données de l'utilisation des capteurs,
+comment gérer les permissions,
+etc.
+
+### Création d'une activité simple
+
+Dans cette première application, nous allons créer une activité simple qui affiche une date à l'écran.
+L'activité contiendra un `CalendarView` (widget Android permettant de gérer des dates) et un `TextView` qui affichera la date choisie par l'utilisateur.
+Notre première application consiste en la création d'une seule activité : `MainActivity`.
+Cette activité est associée à un fichier XML qui définit l'interface utilisateur.
+Nous allons étudier les deux fichiers ainsi que leurs connexions.
+Le code de l'activité principal est le suivant :
+
+```java
+package com.example.calendrieractivite;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    CalendarView cv;
+    TextView     tv;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        cv = findViewById(R.id.calendarView);
+        tv = findViewById(R.id.tv);
+
+        /* Gestion du calendrier */
+        cv.setOnDateChangeListener((v, a, m, j) -> {
+            tv.setText(a + "/" + (m + 1) + "/" + j);
+        });
+    }
+}
+```
+
+Le fichier XML associé à cette activité est le suivant :
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <CalendarView
+        android:id="@+id/calendarView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+<h4><b>Explication du code</b></h4>
+
+Dans l'activité `MainActivity`, nous avons plusieurs éléments importants.
+Dans le code Java, nous avons un moyen de récupérer les éléments de l'interface utilisateur définis dans le fichier XML.
+Cela se fait en utilisant la méthode `findViewById` qui prend en paramètre l'identifiant de l'élément à récupérer.
+Par exemple, pour récupérer le `CalendarView` et le `TextView`, nous utilisons les lignes suivantes :
+```java
+cv = findViewById(R.id.calendarView);
+tv = findViewById(R.id.tv);
+```
+La gestion de l'événement de changement de date est faite avec la méthode `setOnDateChangeListener` qui prend un écouteur en paramètre.
+Cet écouteur réagit lorsque l'utilisateur sélectionne une date dans le `CalendarView`.
+Dans notre cas, nous mettons à jour le `TextView` avec la date sélectionnée.
+```java
+cv.setOnDateChangeListener((v, a, m, j) -> {
+    tv.setText(a + "/" + (m + 1) + "/" + j);
+});
+```
+Cette ligne de code met à jour le `TextView` avec la date sélectionnée au format `aaaa/mm/jj`.
+Elle utilise une lambda expression pour définir le comportement à adopter lorsqu'une date est sélectionnée.
+On peut s'en passer en utilisant une classe anonyme qui implémente l'interface `CalendarView.OnDateChangeListener`.:
+```java
+cv.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
+    @Override
+    public void onSelectedDayChange(@NonNull CalendarView view, int year, int month, int dayOfMonth) {
+        tv.setText(year + "/" + (month + 1) + "/" + dayOfMonth);
+    }
+});
+```
+
+Dans le fichier XML, nous utilisons un `ConstraintLayout` pour organiser les éléments de l'interface utilisateur.
+Pour centrer le `CalendarView` dans l'écran, nous utilisons les contraintes suivantes :
+```xml
+<CalendarView
+    android:id="@+id/calendarView"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintLeft_toLeftOf="parent"
+    app:layout_constraintRight_toRightOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+```
+Si nous voulons placer le `CalendarView` sous le `TextView`, on peut changer la contrainte `app:layout_constraintTop_toTopOf="parent"` en `app:layout_constraintTop_toBottomOf="@id/tv"` :
+```xml
+<CalendarView
+    ...
+    app:layout_constraintTop_toBottomOf="@id/tv" />  <!-- Placer en dessous du TextView identifié par @id/tv -->
+```
+
+### Création d'une activité et retour d'un résultat
+
+Dans cette première application, nous allons créer une activité qui permet d'obtenir un résultat sous forme de texte, en l'occurrence une date.
+Notre première application consiste en la création de deux activités : `MainActivity` et `DateActivity`.
+L'activité `MainActivity` déclenche l'affichage de l'activité `DateActivity` lorsqu'un bouton est cliqué.
+Une fois que l'activité `DateActivity` est affichée, elle affiche un calendrier et retourne la date sélectionnée à l'activité `MainActivity`.
+
+Nous avons donc deux activités :
+1. **MainActivity** : L'activité principale qui déclenche l'affichage de la seconde activité.
+2. **DateActivity** : L'activité qui retourne une date sous forme de texte.
+
+#### L'activité `MainActivity`
+
+L'activité principale `MainActivity` contient un bouton qui, lorsqu'il est cliqué, déclenche l'affichage de l'activité `DateActivity`.
+Une fois que l'activité `DateActivity` retourne une date, elle est affichée dans un `TextView` de l'activité `MainActivity`.
+
+```java
+package com.example.calendrieractivite;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    Button   b;
+    TextView tv;
+
+    ActivityResultLauncher<Intent> launcher = registerForActivityResult(
+        new ActivityResultContracts.StartActivityForResult(),
+        o -> {
+            if (o.getResultCode() == RESULT_OK) {
+                Intent data = o.getData();
+                if (data != null) {
+                    tv.setText(data.getStringExtra("donnee"));
+                }
+            }
+        });
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        b  = findViewById(R.id.button);
+        tv = findViewById(R.id.tv);
+
+        /* Gestion d'un bouton */
+        b.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    v.getContext(),
+                    Calendrier.class
+            );
+            launcher.launch(intent);
+        });
+    }
+}
+```
+
+Plusieurs éléments sont à noter dans cette activité.
+Premièrement l'attribut `laucher` permet de gérer le résultat retourné par une activité.
+Il permet de définir le comportement à adopter lorsqu'une activité retourne un résultat.
+Pour définir ce comportement, on utilise une expression lambda qui vérifie si le résultat retourné est correct.
+Si c'est le cas, on récupère la date retournée par l'activité `DateActivity` et on l'affiche dans un `TextView`.
+```java
+ActivityResultLauncher<Intent> launcher = registerForActivityResult(
+    new ActivityResultContracts.StartActivityForResult(),
+    o -> { /* Lambda expression */
+        if (o.getResultCode() == RESULT_OK) {
+            Intent data = o.getData(); /* Récupérer les données retournées */
+            if (data != null) {
+                tv.setText(data.getStringExtra("donnee"));
+            }
+        }
+    });
+```
+Dans ce code, l'objet `Intent` est utilisé pour définir l'activité à lancer. C'est le type de données passé en entré à l'activité `DateActivity`.
+La méthode `registerForActivityResult` permet de définir le comportement à adopter lorsqu'une activité retourne un résultat.
+Ce comportement est implémenté sous forme d'une expression lambda qui vérifie si le résultat retourné est correct.
+Cette lambda est donnée par `o -> { ... }`.
+Le type de `o` est `ActivityResult`, qui contient le résultat retourné par l'activité.
+On vérifie si le résultat est correct en utilisant `o.getResultCode() == RESULT_OK`.
+Si le résultat est correct, on récupère la date retournée par l'activité `DateActivity` en utilisant `data.getStringExtra("donnee")`.
+D'une manière générale, le résultat retourné par une activité est stocké dans un objet `Intent` qui peut contenir plusieurs types de données.
+Les données résultats peuvent être récupérées à l'aide de méthodes comme `getStringExtra`, `getIntExtra`, etc. faisant pensées à un tableau associatif.
+La date est ensuite affichée dans un `TextView` en utilisant `tv.setText(data.getStringExtra("donnee"))`.
+
+La seconde chose à noter est la gestion du clic sur un bouton.
+Dans notre cas, nous utilisons un `Button` qui, lorsqu'il est cliqué, déclenche l'affichage de l'activité `DateActivity`.
+Pour cela, nous utilisons une expression lambda qui crée un objet `Intent` pour lancer l'activité `DateActivity` et utilise le `launcher` pour lancer l'activité.
+```java
+b.setOnClickListener(v -> { /* v de type View */
+    Intent intent = new Intent(
+            v.getContext(),
+            Calendrier.class
+    );
+    launcher.launch(intent);
+});
+```
+De la même manière, on peut utiliser une classe anonyme qui implémente l'interface `View.OnClickListener` :
+```java
+b.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(
+                v.getContext(),
+                Calendrier.class
+        );
+        launcher.launch(intent);
+    }
+});
+```
+Dans ce code, on crée un objet `Intent` pour lancer l'activité `DateActivity` et on utilise le `launcher` pour lancer l'activité.
+Les paramètres de l'objet `Intent` sont le contexte de la vue `v` et la classe de l'activité `DateActivity`.
+Le contexte est nécessaire pour lancer une activité et est obtenu à partir de la vue `v` en utilisant `v.getContext()`.
+L'activité `DateActivity` est lancée en utilisant `launcher.launch(intent)`.
+
+#### L'activité `DateActivity`
+
+Pour cette activité, il n'est nécessaire que de créer un calendrier et de retourner la date sélectionnée à l'activité `MainActivity`.
+Le code de l'activité `DateActivity` est le suivant :
+
+```java
+package com.example.calendrieractivite;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.CalendarView;
+import android.widget.ImageButton;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class Calendrier extends AppCompatActivity {
+
+    CalendarView cv;
+    ImageButton  b;
+    String       date;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_calendrier);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        cv = findViewById(R.id.calendarView);
+        b  = findViewById(R.id.retour);
+
+        cv.setOnDateChangeListener((v, a, m, j) -> {
+            date = a + "/" + (m + 1) + "/" + j;
+        });
+
+        b.setOnClickListener(v -> {
+            Intent intent = getIntent();
+            intent.putExtra("donnee", date);
+            setResult(RESULT_OK, intent);
+            finish();
+        });
+    }
+}
+```
+
+Dans cette activité, nous avons la gestion du bouton qui soit important.
+Lorsque le bouton est cliqué, la date sélectionnée est retournée à l'activité `MainActivity`.
+Pour cela, nous utilisons un objet `Intent` pour stocker la date sélectionnée et la retourner à l'activité `MainActivity`.
+```java
+b.setOnClickListener(v -> {
+    Intent intent = getIntent();
+    intent.putExtra("donnee", date);
+    setResult(RESULT_OK, intent);
+    finish();
+});
+```
+Dans ce code, on récupère l'objet `Intent` associé à l'activité `DateActivity` en utilisant `getIntent()`.
+On stocke la date sélectionnée dans l'objet `Intent` en utilisant `intent.putExtra("donnee", date)`.
+La date est stockée avec une clé "donnee" pour pouvoir la récupérer dans l'activité `MainActivity`.
+On définit le résultat à retourner à l'activité `MainActivity` en utilisant `setResult(RESULT_OK, intent)`.
+Enfin, on termine l'activité `DateActivity` et on retourne le résultat à l'activité `MainActivity` en utilisant `finish()`.
+Le résultat retourné est stocké dans l'objet `Intent` et peut être récupéré dans l'activité `MainActivity` en utilisant `data.getStringExtra("donnee")`.
+
+### Les permissions
+
+Dans cette application nous allons voir comment demander des permissions à l'utilisateur pour accéder à des fonctionnalités du téléphone.
+Pour cela, nous allons créer une application qui demande la permission d'effectuer un appel téléphonique.
+L'application contient deux boutons : un pour demander la permission et un pour effectuer un appel téléphonique.
+Avant de passer au code de l'activité il est important de déclarer la permission dans le fichier `AndroidManifest.xml`.
+Cela se fait en rajoutant les lignes suivantes dans le fichier :
+
+```xml
+<uses-feature android:name="android.hardware.telephony" android:required="yes" />
+<uses-permission android:name="android.permission.CALL_PHONE" />
+```
+La première ligne déclare que l'application nécessite la fonctionnalité de téléphonie.
+Cela permet à Google Play de filtrer les appareils qui ne disposent pas de cette fonctionnalité et de ne pas proposer l'application à ces appareils.
+La seconde ligne déclare que l'application nécessite la permission d'effectuer un appel téléphonique.
+
+Le code de l'activité `MainActivity` est le suivant :
+
+```java
+package com.example.appelcorrection;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    Button demandePermission;
+    Button appel;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_appel);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        demandePermission = findViewById(R.id.demandePermission);
+        appel             = findViewById(R.id.appel);
+
+        demandePermission.setOnClickListener(v -> {
+            if(ContextCompat.checkSelfPermission(this,android.Manifest.permission.CALL_PHONE) !=
+                    PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                    (Activity) this,
+                    new String[]{android.Manifest.permission.CALL_PHONE},
+                    0);
+            }
+        });
+
+        appel.setOnClickListener(v -> {
+            if(ContextCompat.checkSelfPermission(this,android.Manifest.permission.CALL_PHONE) ==
+                    PackageManager.PERMISSION_GRANTED) {
+                startActivity(new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "0612345678")));
+            }
+        });
+    }
+}
+```
+
+Dans ce code ce qui est important est la gestion des permissions.
+Pour demander une permission, on utilise la méthode `ActivityCompat.requestPermissions` qui prend en paramètre l'activité, un tableau de permissions et un code de requête.
+Vu que la méthode `requestPermissions` prend en paramètre un tableau de permissions, on peut demander plusieurs permissions en même temps.
+Dans notre cas, on demande la permission d'effectuer un appel téléphonique en utilisant `android.Manifest.permission.CALL_PHONE`.
+```java
+if(ContextCompat.checkSelfPermission(this,android.Manifest.permission.CALL_PHONE) !=
+        PackageManager.PERMISSION_GRANTED) {
+    ActivityCompat.requestPermissions(
+        (Activity) this,
+        new String[]{android.Manifest.permission.CALL_PHONE},
+        0);
+}
+```
+Si la permission est accordée, on peut effectuer un appel téléphonique en utilisant `startActivity()`.
+Dans cet exemple, on utilise l'intent `Intent.ACTION_CALL` pour effectuer un appel téléphonique.
+L'URI `Uri.parse("tel:" + "0612345678")` permet de spécifier le numéro de téléphone à appeler.
+```java
+startActivity(new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "0612345678")));
+```
+
+### Le toucher
+
+Dans cette application, nous allons voir comment gérer les événements de toucher sur un écran tactile.
+Pour cela, nous allons créer une application qui affiche les coordonnées du point touché sur l'écran.
+L'application contient un `TextView` qui affiche les coordonnées du point touché.
+Le code de l'activité `MainActivity` est le suivant :
+
+```java
+package com.example.motionandtoat;
+
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        super.onTouchEvent(event);
+
+        int action = event.getAction();
+
+        switch (action) {
+            case MotionEvent.ACTION_DOWN: // L'utilisateur a appuyé sur l'écran
+                break;
+            case MotionEvent.ACTION_UP: // L'utilisateur a relâché l'écran
+                break;
+        }
+
+        return true;
+    }
+}
+```
+
+Dans ce code, on utilise la méthode `onTouchEvent` pour gérer les événements de toucher sur l'écran tactile.
+Cette méthode est appelée chaque fois qu'un événement de toucher est détecté.
+Elle prend en paramètre un objet `MotionEvent` qui contient des informations sur l'événement de toucher.
+Dans notre cas, on récupère l'action de l'événement en utilisant `event.getAction()`.
+L'action de l'événement peut être `ACTION_DOWN` si l'utilisateur appuie sur l'écran ou `ACTION_UP` si l'utilisateur relâche l'écran.
+
+### Les capteurs
+
+### Les services
+
+### Les toasts
+
+Dans cette application, nous allons voir comment afficher des messages temporaires à l'utilisateur en utilisant des toasts.
+Un toast est un message qui apparaît à l'écran pendant un court instant et disparaît automatiquement.
+Pour cela, nous allons créer une application qui affiche un toast dès que l'application est lancée.
+
+Le code de l'activité `MainActivity` est le suivant :
+
+```java
+package com.example.motionandtoat;
+
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        Toast.makeText(this, "Notification toast", Toast.LENGTH_SHORT).show(); // Afficher un toast
+    }
+}
+```
+
+Dans ce code, on utilise la méthode `Toast.makeText` pour créer un toast.
+Cette méthode prend en paramètre le contexte de l'application, le message à afficher et la durée d'affichage du toast.
+Le contexte de l'application est obtenu en utilisant `this`.
+Le message à afficher est donné par `"Notification toast"`.
+La durée d'affichage du toast est donnée par `Toast.LENGTH_SHORT`.
+Elle correspond à une durée de 2 secondes.
+Elle peut être remplacée par `Toast.LENGTH_LONG` pour une durée de 3,5 secondes.
+Enfin, on affiche le toast en utilisant `show()`.
