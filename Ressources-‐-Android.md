@@ -147,7 +147,12 @@ Les états principaux sont création, démarrage, reprise, pause, arrêt et dest
 Chaque état est associé à une méthode spécifique qui est appelée à ce moment-là.
 Ces méthodes sont `onCreate`, `onStart`, `onResume`, `onPause`, `onStop` et `onDestroy` respectivement.
 La figure suivante illustre le cycle de vie d'une activité :
-<figure><img src="https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/activity_lifecycle.png"><figcaption>Cycle de vie d'une activité, Source : https://developer.android.com/guide/components/activities/activity-lifecycle</figcaption></figure>
+<figure>
+<img src="https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/activity_lifecycle.png">
+<figcaption>
+Cycle de vie d'une activité, Source : https://developer.android.com/guide/components/activities/activity-lifecycle
+</figcaption>
+</figure>
 
 ## Premières applications Android
 
