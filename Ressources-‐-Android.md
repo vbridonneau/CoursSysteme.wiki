@@ -688,3 +688,82 @@ La durée d'affichage du toast est donnée par `Toast.LENGTH_SHORT`.
 Elle correspond à une durée de 2 secondes.
 Elle peut être remplacée par `Toast.LENGTH_LONG` pour une durée de 3,5 secondes.
 Enfin, on affiche le toast en utilisant `show()`.
+
+### Afficher une image
+
+Dans cette application, nous allons voir comment afficher une image dans une application Android.
+Pour cela, nous allons créer une application qui affiche une image à l'écran.
+L'image est stockée dans le dossier `res/drawable` de l'application.
+Le code de l'activité `MainActivity` est le suivant :
+
+```java
+package com.example.imagedeplacement;
+
+import android.os.Bundle;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    ImageView iw;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        iw = findViewById(R.id.imageView);
+    }
+}
+```
+
+Ce qui importe le plus pour cette application est la gestion de l'image dans le fichier XML.
+Le code XML du fichier `activity_main.xml` est le suivant :
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        app:srcCompat="@drawable/croix"
+        android:scaleType="fitXY"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+Dans ce code, on utilise un `ImageView` pour afficher l'image.
+L'image est donnée par l'attribut `app:srcCompat="@drawable/croix"`.
+L'image `croix` est stockée dans le dossier `res/drawable` de l'application.
+On peut remarquer que le nom de l'image est donné sans l'extension `.png` et qu'elle est identifié avec le prefixe `@drawable/` indiquant qu'elle est stockée dans le dossier `res/drawable`.
+L'attribut `android:scaleType="fitXY"` permet de redimensionner l'image pour qu'elle remplisse l'espace disponible.
+La taille de l'image est donnée par les attributs `android:layout_width="50dp"` et `android:layout_height="50dp"`.
+Ces attributs définissent la largeur et la hauteur de l'image en pixels.
