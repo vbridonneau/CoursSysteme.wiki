@@ -694,6 +694,8 @@ Enfin, on affiche le toast en utilisant `show()`.
 Dans cette application, nous allons voir comment afficher une image dans une application Android.
 Pour cela, nous allons créer une application qui affiche une image à l'écran.
 L'image est stockée dans le dossier `res/drawable` de l'application.
+Pour ce faire, nous allons utiliser une image de croix disponible dans le dossier ![https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/TP%20Android/croix.png](croix.png).
+L'image doit être stockée dans le dossier *AndroidStudioProjects/[Nom de votre projet]/app/src/main/res/drawable/* de l'application.
 Le code de l'activité `MainActivity` est le suivant :
 
 ```java
