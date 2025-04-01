@@ -673,6 +673,94 @@ case MotionEvent.ACTION_MOVE: // L'utilisateur a déplacé son doigt sur l'écra
 
 ### Les capteurs
 
+Dans cette application, nous allons voir comment obtenir des données de l'utilisation des capteurs d'un téléphone.
+Pour cela, nous allons créer une application qui affiche les valeurs des capteurs de l'accéléromètre.
+L'application contient un `TextView` qui affiche les valeurs des capteurs de l'accéléromètre.
+Le code de l'activité `MainActivity` est le suivant :
+
+```java
+package com.example.capteurs;
+
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity implements SensorEventListener {
+    TextView tv;
+
+    private SensorManager sensorManager;
+    private Sensor        accelerometre;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        accelerometre = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+
+        tv = findViewById(R.id.tv);
+    }
+
+    @Override
+    protected void onResume() {
+        /* On implemente cette méthode pour */
+        super.onResume();
+        sensorManager.registerListener(this, accelerometre, SensorManager.SENSOR_DELAY_GAME);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        sensorManager.unregisterListener(this);
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
+            // Récupération des valeurs de l'accéléromètre
+            float x = event.values[0];
+            float y = event.values[1];
+
+            tv.setText("X : " + x + "Y : " + y);
+        }
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int i) {
+        // Doit être implémenté
+    }
+}
+```
+
+La gestion des capteurs est faite en utilisant les méthodes en utilisant les classes SensorManager et Sensor.
+La méthode `getSystemService` permet de récupérer le service des capteurs en utilisant `Context.SENSOR_SERVICE`.
+La méthode `getDefaultSensor` permet de récupérer le capteur de l'accéléromètre en utilisant `Sensor.TYPE_ACCELEROMETER`.
+La méthode `registerListener` permet d'enregistrer un écouteur pour les valeurs des capteurs.
+Les fait d'enregistrer et de désenregistrer un écouteur pour les valeurs des capteurs sont faits dans les méthodes `onResume` et `onPause`.
+Cela permet de ne pas consommer de ressources inutilement lorsque l'activité n'est pas visible.
+
+Pour pouvoir récupérer les valeurs des capteurs, il faut implémenter les méthodes `onSensorChanged` et `onAccuracyChanged` de l'inteface `SensorEventListener`.
+La méthode `onSensorChanged` est appelée chaque fois que les valeurs des capteurs changent.
+Dans notre cas, on récupère les valeurs de l'accéléromètre en utilisant `event.values[0]` et `event.values[1]`.
+
+
 ### Les services
 
 ### Les toasts
