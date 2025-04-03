@@ -760,8 +760,125 @@ Pour pouvoir récupérer les valeurs des capteurs, il faut implémenter les mét
 La méthode `onSensorChanged` est appelée chaque fois que les valeurs des capteurs changent.
 Dans notre cas, on récupère les valeurs de l'accéléromètre en utilisant `event.values[0]` et `event.values[1]`.
 
+### Les sons
 
-### Les services
+Dans cette application, nous allons voir comment jouer un son dans une application Android.
+Pour cela, nous allons créer une application qui joue un son dès que l'utilisateur appuie sur un bouton.
+
+Le code de l'activité `MainActivity` est le suivant :
+
+```java
+package com.example.myapplication;
+
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.SoundPool;
+import android.os.Bundle;
+import android.widget.Button;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.HashMap;
+
+public class MainActivity extends AppCompatActivity {
+    private SoundPool pool;
+    private AudioManager manager;
+    private final int MAX_STREAMS = 2;
+    private HashMap<String, Integer> map;
+
+    private Button b1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        manager = (AudioManager) getSystemService(AUDIO_SERVICE);
+
+        /* Initialisation */
+        map = new HashMap<>();
+
+        /* Attrributs audios */
+        AudioAttributes attributes = new AudioAttributes.Builder().
+                setUsage(AudioAttributes.USAGE_GAME).build();
+
+        /* Pool de sons */
+        pool = new SoundPool.Builder()
+                .setMaxStreams(MAX_STREAMS)
+                .setAudioAttributes(attributes).build();
+        chargerSon();
+
+        b1 = findViewById(R.id.button);
+
+        b1.setOnClickListener(v -> {
+            int id = map.get("son1");
+            pool.play(id, 1, 1, 0, 0, 1);
+        });
+    }
+
+    private void chargerSon() {
+        int id = pool.load(getApplicationContext(), R.raw.son1, 1);
+        map.put("son1", id);
+    }
+}
+```
+
+Plusieurs choses sont à noter dans ce code.
+Premièrement, l'usage des services audio.
+Dans notre cas, on utilise le service audio pour jouer un son.
+Pour cela, on utilise la méthode `getSystemService` pour récupérer le service audio en utilisant `AUDIO_SERVICE`.
+```java
+manager = (AudioManager) getSystemService(AUDIO_SERVICE);
+```
+Le service audio permet de gérer les flux audio de l'application.
+On peut l'utiliser pour gérer le volume, les attributs audio, etc.
+Les attributs audios sont gérés par la classe `AudioAttributes` qui permet de définir les attributs d'un flux audio.
+Dans notre cas, on définit les attributs d'un flux audio en utilisant la classe `AudioAttributes.Builder`.
+Cette classe permet de construire en plusieurs étapes les attributs d'un flux audio.
+Quand on définit les attributs d'un flux audio, on se pause trois questions : *pourquoi, quoi et comment*:
+- *Pourquoi* : On définit l'usage du flux audio, c'est-à-dire pourquoi on utilise ce flux audio.
+Est-ce pour un jeu vidéo, pour de la musique, pour une notification, etc.
+Pour chaque usage, une constante est définie dans la classe `AudioAttributes` et qui permet de définir l'usage du flux audio.
+Dans notre cas, on utilise `USAGE_GAME` pour définir l'usage du flux audio.
+- *Quoi* : On définit le type de contenue du flux, quand celui-ci est connue et spécifique.
+Par exemple, si on joue de la musique, on peut définir le type de contenu du flux audio en utilisant `CONTENT_TYPE_MUSIC`.
+- *Comment* : On définit la façon dont le flux audio est utilisé.
+Par exemple, si on utilise un flux audio pour une notification, on peut définir la façon dont le flux audio est utilisé en utilisant `USAGE_NOTIFICATION`.
+
+Deuxièmement, l'usage de la classe `SoundPool` qui permet de jouer des sons dans une application Android.
+La classe `SoundPool` permet de charger des sons et de les jouer.
+Elle est utilisée pour jouer des sons courts et répétitifs, comme des effets sonores dans un jeu vidéo.
+La classe `SoundPool` est initialisée en utilisant la méthode `new SoundPool.Builder()`.
+On peut définir le nombre maximum de flux audio en utilisant la méthode `setMaxStreams`.
+On peut définir les attributs audio en utilisant la méthode `setAudioAttributes`.
+Dans notre cas, on définit le nombre maximum de flux audio à 2 et on définit les attributs audio en utilisant `attributes`.
+```java
+pool = new SoundPool.Builder()
+        .setMaxStreams(MAX_STREAMS)
+        .setAudioAttributes(attributes).build();
+```
+On peut charger un son en utilisant la méthode `load` de la classe `SoundPool`.
+Cette méthode prend en paramètre le contexte de l'application, le son à charger et la priorité du son.
+Le son est chargé et son identifiant est retourné puis stocké dans une `HashMap`.
+```java
+int id = pool.load(getApplicationContext(), R.raw.son1, 1);
+map.put("son1", id);
+```
+Le son est stocké dans le dossier `res/raw` de l'application.
+Enfin, on peut jouer un son en utilisant la méthode `play` de la classe `SoundPool`.
+Cette méthode prend en paramètre l'identifiant du son à jouer, le volume gauche et droit, la priorité du son, le nombre de répétitions et la vitesse de lecture.
+Dans notre cas, on joue le son en utilisant `pool.play(id, 1, 1, 0, 0, 1)`.
+Le premier paramètre est l'identifiant du son à jouer, le second et le troisième paramètres sont le volume gauche et droit, le quatrième paramètre est la priorité du son, le cinquième paramètre est le nombre de répétitions et le sixième paramètre est la vitesse de lecture.
 
 ### Les toasts
 
