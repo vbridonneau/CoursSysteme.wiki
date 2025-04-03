@@ -1030,3 +1030,124 @@ On peut remarquer que le nom de l'image est donné sans l'extension `.png` et qu
 L'attribut `android:scaleType="fitXY"` permet de redimensionner l'image pour qu'elle remplisse l'espace disponible.
 La taille de l'image est donnée par les attributs `android:layout_width="50dp"` et `android:layout_height="50dp"`.
 Ces attributs définissent la largeur et la hauteur de l'image en pixels.
+
+### Jouer à un jeu
+
+On se propose de créer un jeu simple qui consiste ressemble au jeu du Simon.
+Le but du jeu est de reproduire une séquence de couleurs qui s'affiche à l'écran.
+Le jeu est composé de quatre couleurs : rouge, vert, bleu et jaune.
+Le joueur doit reproduire la séquence de couleurs en appuyant sur les boutons de couleur.
+On pourra utiliser la classe suivante qui étend `SurfaceView` pour créer le jeu.
+```java
+package com.example.simon;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.media.SoundPool;
+import android.os.Handler;
+import android.util.Log;
+import android.view.SurfaceView;
+
+public class GameView extends SurfaceView {
+    private Paint paint;
+    protected int selectedColor;
+    protected int colors[] = {Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW};
+    private Handler handler;
+    protected SoundPool sp;
+
+
+    public GameView(Context context) {
+        super(context);
+        this.selectedColor= Color.BLACK;
+        paint = new Paint();
+        paint.setColor(Color.BLACK);
+        paint.setStyle(Paint.Style.FILL);
+        setWillNotDraw(false);
+        handler = new Handler();
+
+        // TODO : Initialiser le SoundPool ici si nécessaire
+
+        invalidate();
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        drawSimonButtons(canvas);
+    }
+
+    private void drawSimonButtons(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+
+        for (int i = 0; i < 4; i++) {
+            paint.setColor(colors[i]);
+            if (this.selectedColor == colors[i])
+                paint.setColor(assombrirCouleur(colors[i]));
+            else
+                paint.setColor(colors[i]);
+
+            canvas.drawRect(i % 2 * width / 2, i / 2 * height / 2, (i % 2 + 1) * width / 2, (i / 2 + 1) * height / 2, paint);
+        }
+
+    }
+
+    //get selectedColor
+    public int getSelectedColor() {
+        return selectedColor;
+    }
+    //set selectedColor
+    public void setSelectedColor(int selectedColor) {
+        this.selectedColor = selectedColor;
+        // invalidate(); // Redessiner la vue après avoir changé la couleur
+    }
+
+    private int assombrirCouleur(int color) {
+        float ratio = 1.0f - 0.5f; // Ratio pour assombrir la couleur
+        int a = (color >> 24) & 0xFF; // Extraire le canal alpha
+        int r = (int) (((color >> 16) & 0xFF) * ratio); // Modifier le canal rouge
+        int g = (int) (((color >> 8) & 0xFF) * ratio); // Modifier le canal vert
+        int b = (int) ((color & 0xFF) * ratio); // Modifier le canal bleu
+        return (a << 24) | (r << 16) | (g << 8) | b; // Combiner les canaux pour obtenir la couleur assombrie
+    }
+
+    public void changeColorTemporarily(int color) {
+        setSelectedColor(color);
+        // Jouer le son correspondant
+        int indexSon=1;
+        if (color == Color.RED)
+            indexSon = 1;
+        else if (color == Color.GREEN)
+            indexSon = 2;
+        else if (color == Color.BLUE)
+            indexSon = 3;
+        else if (color == Color.YELLOW)
+            indexSon = 4;
+
+        // TODO: Jouer le son correspondant
+        invalidate();
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                setSelectedColor(0);
+                invalidate();
+            }
+        }, 300); // 1 seconde
+    }
+}
+```
+Dans cette classe, on utilise la méthode `onDraw` pour dessiner les boutons de couleur.
+Cette méthode est appelée chaque fois que la vue doit être redessinée.
+On utilise la méthode `drawSimonButtons` pour dessiner les boutons de couleur.
+Cette méthode utilise la classe `Paint` pour dessiner les boutons de couleur.
+On utilise la méthode `drawRect` pour dessiner un rectangle de couleur.
+On utilise la méthode `setColor` pour définir la couleur du bouton.
+
+Pour simuler le jeu, on utilise la méthode `changeColorTemporarily` pour changer temporairement la couleur du bouton.
+Cette méthode utilise la méthode `setSelectedColor` pour changer la couleur du bouton.
+On utilise la méthode `postDelayed` pour changer la couleur du bouton après un certain temps.
+On utilise la méthode `invalidate` pour redessiner la vue après avoir changé la couleur du bouton.
+On utilise la méthode `assombrirCouleur` pour assombrir la couleur du bouton.
