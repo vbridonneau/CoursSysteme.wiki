@@ -80,7 +80,7 @@ Quand un processeur a besoin d'une variable qu'un autre est en train d'utiliser,
 Voici une illustration des niveaux de caches et de l'architecture matérielle.
 Celle-ci s'obtient à l'aide de la commande `lstopo`. Ce n'est pas une commande native.
 Elle permet d'obtenir les informations quant à l'architecture d'un processeur ainsi que des différents niveaux de caches.
-![Une illustration des niveaux de caches et de l'architecture matérielle](Ressources/topologie.png)
+![Une illustration des niveaux de caches et de l'architecture matérielle](https://github.com/vbridonneau/CoursSysteme/blob/main/Ressources/topologie.png)
 
 ## Allocation/Désallocation
 
